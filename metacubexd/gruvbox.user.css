@@ -1,0 +1,80 @@
+/* ==UserStyle==
+@name         ✦ [MetaCubeXD] Gruvbox Dark
+@namespace    github.com/koresent/userstyles
+@version      1.0.0
+@description  Gruvbox Dark theme and compact desktop layout for MetaCubeXD
+@author       Koresent
+@license      GPL-3.0
+@homepageURL  https://github.com/koresent/userstyles
+@supportURL   https://github.com/koresent/userstyles/issues
+@updateURL    https://raw.githubusercontent.com/koresent/userstyles/refs/heads/main/metacubexd/gruvbox.user.css
+==/UserStyle== */
+
+@-moz-document domain("clash.lan"),
+    regexp("https?://(.*\\.)?clash\\..*")
+{
+    :root,
+    [data-theme] {
+        --root-bg: #1d2021;
+        --color-base-100: #282828;
+        --color-base-200: #1d2021;
+        --color-base-300: #3c3836;
+        --color-base-content: #ebdbb2;
+        --color-primary: #b8bb26;
+        --color-primary-content: #1d2021;
+        --color-secondary: #d3869b;
+        --color-secondary-content: #1d2021;
+        --color-accent: #fabd2f;
+        --color-accent-content: #1d2021;
+        --color-neutral: #504945;
+        --color-neutral-content: #ebdbb2;
+        --color-info: #83a598;
+        --color-info-content: #1d2021;
+        --color-success: #b8bb26;
+        --color-success-content: #1d2021;
+        --color-warning: #fe8019;
+        --color-warning-content: #1d2021;
+        --color-error: #fb4934;
+        --color-error-content: #1d2021;
+    }
+
+    /* Keep desktop sidebar layout even in compact PWA windows (< 1024px) */
+    .lg\:drawer-open {
+        grid-auto-columns: max-content auto !important;
+    }
+
+    .lg\:drawer-open > .drawer-toggle {
+        display: none !important;
+    }
+
+    .lg\:drawer-open > .drawer-toggle ~ .drawer-side {
+        pointer-events: auto !important;
+        visibility: visible !important;
+        overscroll-behavior: auto !important;
+        opacity: 1 !important;
+        width: auto !important;
+        display: block !important;
+        position: sticky !important;
+    }
+
+    .lg\:drawer-open > .drawer-toggle ~ .drawer-side > .drawer-overlay {
+        cursor: default !important;
+        background-color: transparent !important;
+    }
+
+    .lg\:drawer-open > .drawer-toggle ~ .drawer-side > :not(.drawer-overlay) {
+        translate: 0 !important;
+    }
+
+    .lg\:hidden {
+        display: none !important;
+    }
+
+    .lg\:flex {
+        display: flex !important;
+    }
+
+    .lg\:block {
+        display: block !important;
+    }
+}
