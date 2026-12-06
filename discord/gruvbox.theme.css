@@ -2,7 +2,7 @@
  * @name         System24 Gruvbox Dark
  * @description  Gruvbox Dark theme for Discord based on system24
  * @author       Koresent
- * @version      1.0.1
+ * @version      1.0.2
  * @website      https://github.com/koresent/userstyles
  * @source       https://github.com/koresent/userstyles/blob/main/discord/gruvbox.theme.css
  */
@@ -120,7 +120,7 @@ body {
   /* border colors */
   --border-light: #504945; /* general light border color */
   --border: #3c3836; /* general normal border color */
-  --border-hover: var(--accent-2); /* border color of panels when hovered */
+  --border-hover: var(--border); /* border color of panels when hovered */
   --button-border: #3c3836; /* neutral border color of buttons */
 
   /* base colors */
