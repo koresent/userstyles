@@ -2,7 +2,7 @@
  * @name         System24 Gruvbox Dark
  * @description  Gruvbox Dark theme for Discord based on system24
  * @author       Koresent
- * @version      1.0.0
+ * @version      1.0.1
  * @website      https://github.com/koresent/userstyles
  * @source       https://github.com/koresent/userstyles/blob/main/discord/gruvbox.theme.css
  */
@@ -11,10 +11,10 @@
 
 body {
   /* font, change to '' for default discord font */
-  --font: 'DM Mono'; /* change to '' for default discord font */
-  --code-font: 'DM Mono'; /* change to '' for default discord font */
-  font-weight: 300; /* text font weight. 300 is light, 400 is normal. DOES NOT AFFECT BOLD TEXT */
-  letter-spacing: -0.05ch; /* decreases letter spacing for better readability. recommended on monospace fonts */
+  --font: 'Inter'; /* change to '' for default discord font */
+  --code-font: 'Maple Mono NF'; /* change to '' for default discord font */
+  font-weight: 400; /* text font weight. 300 is light, 400 is normal. DOES NOT AFFECT BOLD TEXT */
+  letter-spacing: normal; /* decreases letter spacing for better readability. recommended on monospace fonts */
 
   /* sizes */
   --gap: 12px; /* spacing between panels */
