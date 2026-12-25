@@ -1,0 +1,227 @@
+/* ==UserStyle==
+@name         ✦ [OmniRoute] Gruvbox Dark
+@namespace    github.com/koresent/userstyles
+@version      1.0.0
+@description  Gruvbox Dark theme for OmniRoute (LLM Gateway)
+@author       Koresent
+@license      GPL-3.0
+@homepageURL  https://github.com/koresent/userstyles
+@supportURL   https://github.com/koresent/userstyles/issues
+@updateURL    https://raw.githubusercontent.com/koresent/userstyles/refs/heads/main/omniroute/gruvbox.user.css
+==/UserStyle== */
+
+@-moz-document domain("llm-gateway.umbra.team") {
+    :root,
+    :root[data-theme="dark"],
+    .dark,
+    .ci-theme,
+    .ci-theme[data-theme="dark"],
+    [data-theme="dark"] .ci-theme,
+    [data-ci-appearance="editions"][data-theme="dark"],
+    html:root[data-theme="dark"] [data-ci-appearance="editions"] {
+        color-scheme: dark !important;
+
+        /* Gruvbox Dark palette */
+        --gb-bg0-hard: #1d2021;
+        --gb-bg0: #282828;
+        --gb-bg0-soft: #32302f;
+        --gb-bg1: #3c3836;
+        --gb-bg2: #504945;
+        --gb-bg3: #665c54;
+        --gb-bg4: #7c6f64;
+        --gb-gray: #928374;
+        --gb-fg4: #a89984;
+        --gb-fg3: #bdae93;
+        --gb-fg2: #d5c4a1;
+        --gb-fg1: #ebdbb2;
+        --gb-fg0: #fbf1c7;
+
+        --gb-red: #fb4934;
+        --gb-red-dim: #cc241d;
+        --gb-orange: #fe8019;
+        --gb-yellow: #fabd2f;
+        --gb-yellow-dim: #d79921;
+        --gb-green: #b8bb26;
+        --gb-green-dim: #98971a;
+        --gb-aqua: #8ec07c;
+        --gb-blue: #83a598;
+        --gb-purple: #d3869b;
+
+        /* OmniRoute neutral ramp */
+        --ci-neutral-0: #fbf1c7 !important;
+        --ci-neutral-25: #f2e5bc !important;
+        --ci-neutral-50: #ebdbb2 !important;
+        --ci-neutral-100: #d5c4a1 !important;
+        --ci-neutral-200: #bdae93 !important;
+        --ci-neutral-300: #a89984 !important;
+        --ci-neutral-400: #928374 !important;
+        --ci-neutral-500: #7c6f64 !important;
+        --ci-neutral-600: #665c54 !important;
+        --ci-neutral-700: #504945 !important;
+        --ci-neutral-800: #3c3836 !important;
+        --ci-neutral-900: #282828 !important;
+        --ci-neutral-950: #1d2021 !important;
+
+        /* OmniRoute accent ramp mapped to Gruvbox green */
+        --ci-lime-300: #c9cc3d !important;
+        --ci-lime-400: #b8bb26 !important;
+        --ci-lime-500: #98971a !important;
+        --ci-lime-600: #79740e !important;
+        --ci-lime-700: #66630c !important;
+        --ci-lime-800: #424605 !important;
+        --ci-lime-900: #2f330a !important;
+        --ci-lime-950: #1d2007 !important;
+
+        /* Core surfaces */
+        --ci-color-background: var(--gb-bg0-hard) !important;
+        --ci-color-canvas: var(--gb-bg0-hard) !important;
+        --ci-color-surface: var(--gb-bg0) !important;
+        --ci-color-surface-subtle: var(--gb-bg0-soft) !important;
+        --ci-color-surface-muted: var(--gb-bg1) !important;
+        --ci-color-surface-inverse: var(--gb-bg0-hard) !important;
+
+        /* Text & headings */
+        --ci-color-foreground: var(--gb-fg1) !important;
+        --ci-color-text: var(--gb-fg1) !important;
+        --ci-color-heading: var(--gb-fg0) !important;
+        --ci-color-brand-mark: var(--gb-fg0) !important;
+        --ci-color-text-muted: var(--gb-fg4) !important;
+        --ci-color-text-subtle: var(--gb-gray) !important;
+        --ci-color-text-inverse: var(--gb-fg0) !important;
+
+        /* Accents & controls */
+        --ci-color-accent: var(--gb-green) !important;
+        --ci-color-accent-hover: #c9cc3d !important;
+        --ci-color-accent-active: var(--gb-green-dim) !important;
+        --ci-color-accent-foreground: var(--gb-bg0-hard) !important;
+        --ci-color-accent-surface-subtle: rgba(184, 187, 38, 0.1) !important;
+        --ci-color-accent-surface-strong: rgba(184, 187, 38, 0.18) !important;
+        --ci-color-accent-surface-range: rgba(184, 187, 38, 0.14) !important;
+        --ci-color-accent-ink: var(--gb-green) !important;
+        --ci-badge-accent-ink: var(--gb-green) !important;
+
+        --ci-color-control-active-bg: var(--gb-green) !important;
+        --ci-color-control-active-fg: var(--gb-bg0-hard) !important;
+        --ci-color-control-thumb: var(--gb-fg4) !important;
+        --ci-color-control-thumb-checked: var(--gb-bg0-hard) !important;
+
+        --ci-button-primary-bg: var(--gb-green) !important;
+        --ci-button-primary-fg: var(--gb-bg0-hard) !important;
+        --ci-button-primary-hover: #c9cc3d !important;
+        --ci-button-accent-bg: var(--gb-green) !important;
+        --ci-button-accent-fg: var(--gb-bg0-hard) !important;
+        --ci-button-danger-ghost-fg: var(--gb-red) !important;
+
+        /* Borders, focus, selection, overlays */
+        --ci-color-border-subtle: rgba(235, 219, 178, 0.12) !important;
+        --ci-color-border: rgba(235, 219, 178, 0.22) !important;
+        --ci-color-border-strong: rgba(235, 219, 178, 0.38) !important;
+        --ci-color-focus: var(--gb-green) !important;
+        --ci-color-focus-ring: var(--gb-green) !important;
+        --ci-color-selection: rgba(184, 187, 38, 0.28) !important;
+        --ci-color-selection-foreground: var(--gb-fg0) !important;
+        --ci-color-overlay: rgba(29, 32, 33, 0.78) !important;
+        --ci-color-track: rgba(235, 219, 178, 0.16) !important;
+        --ci-color-neutral-tint: rgba(235, 219, 178, 0.05) !important;
+        --ci-color-loading-cell-muted: var(--gb-fg4) !important;
+
+        /* Semantic statuses */
+        --ci-color-live: var(--gb-green) !important;
+        --ci-color-success: var(--gb-green) !important;
+        --ci-color-success-bg: #2c3318 !important;
+        --ci-color-warning: var(--gb-yellow) !important;
+        --ci-color-warning-bg: #3b2f18 !important;
+        --ci-color-warning-border: var(--gb-yellow) !important;
+        --ci-color-danger: var(--gb-red) !important;
+        --ci-color-danger-bg: #3d1c19 !important;
+        --ci-color-danger-foreground: var(--gb-bg0-hard) !important;
+        --ci-color-info: var(--gb-blue) !important;
+        --ci-color-info-bg: #212e2d !important;
+
+        /* Sidebar */
+        --ci-sidebar-bg: var(--gb-bg0-hard) !important;
+        --ci-sidebar-fg: var(--gb-fg1) !important;
+        --ci-sidebar-active-bg: rgba(184, 187, 38, 0.16) !important;
+        --ci-sidebar-active-fg: var(--gb-green) !important;
+
+        /* Charts */
+        --ci-chart-1: var(--gb-green) !important;
+        --ci-chart-2: var(--gb-blue) !important;
+        --ci-chart-3: var(--gb-purple) !important;
+        --ci-chart-4: var(--gb-aqua) !important;
+        --ci-chart-5: var(--gb-yellow) !important;
+        --ci-chart-6: var(--gb-orange) !important;
+        --ci-chart-7: var(--gb-red) !important;
+        --ci-chart-8: var(--gb-fg2) !important;
+
+        --ci-chart-1-subtle: #31361c !important;
+        --ci-chart-2-subtle: #24302f !important;
+        --ci-chart-3-subtle: #362831 !important;
+        --ci-chart-4-subtle: #273326 !important;
+        --ci-chart-5-subtle: #3b311b !important;
+        --ci-chart-6-subtle: #3d281b !important;
+        --ci-chart-7-subtle: #3d201d !important;
+        --ci-chart-8-subtle: #36332c !important;
+
+        /* Topology flow edges */
+        --ci-flow-edge-active: var(--gb-green) !important;
+        --ci-flow-edge-warning: var(--gb-yellow) !important;
+        --ci-flow-edge-error: var(--gb-red) !important;
+        --ci-flow-edge-idle: var(--gb-gray) !important;
+
+        /* Code & logs */
+        --ci-code-keyword: var(--gb-red) !important;
+        --ci-code-string: var(--gb-green) !important;
+        --ci-code-number: var(--gb-purple) !important;
+        --ci-code-function: var(--gb-yellow) !important;
+        --ci-code-property: var(--gb-aqua) !important;
+        --ci-code-comment: var(--gb-gray) !important;
+
+        --ci-log-debug: var(--gb-fg4) !important;
+        --ci-log-trace: var(--gb-gray) !important;
+        --ci-log-info: var(--gb-blue) !important;
+        --ci-log-warn: var(--gb-yellow) !important;
+        --ci-log-error: var(--gb-red) !important;
+        --ci-log-fatal: var(--gb-purple) !important;
+
+        --ci-log-debug-subtle: rgba(168, 153, 132, 0.16) !important;
+        --ci-log-trace-subtle: rgba(146, 131, 116, 0.16) !important;
+        --ci-log-info-subtle: rgba(131, 165, 152, 0.16) !important;
+        --ci-log-warn-subtle: rgba(250, 189, 47, 0.16) !important;
+        --ci-log-error-subtle: rgba(251, 73, 52, 0.16) !important;
+        --ci-log-fatal-subtle: rgba(211, 134, 155, 0.16) !important;
+
+        /* Scrollbars */
+        --ci-scrollbar-thumb: var(--gb-bg3) !important;
+        --ci-scrollbar-thumb-hover: var(--gb-bg4) !important;
+        --ci-scrollbar-track: var(--gb-bg0-hard) !important;
+
+        /* Docs / Fumadocs surfaces */
+        --color-fd-background: var(--gb-bg0-hard) !important;
+        --color-fd-foreground: var(--gb-fg1) !important;
+        --color-fd-muted: var(--gb-bg1) !important;
+        --color-fd-muted-foreground: var(--gb-fg4) !important;
+        --color-fd-popover: var(--gb-bg0) !important;
+        --color-fd-popover-foreground: var(--gb-fg1) !important;
+        --color-fd-card: var(--gb-bg0) !important;
+        --color-fd-card-foreground: var(--gb-fg1) !important;
+        --color-fd-border: var(--gb-bg2) !important;
+        --color-fd-primary: var(--gb-green) !important;
+        --color-fd-primary-foreground: var(--gb-bg0-hard) !important;
+        --color-fd-secondary: var(--gb-bg1) !important;
+        --color-fd-secondary-foreground: var(--gb-fg1) !important;
+        --color-fd-accent: rgba(184, 187, 38, 0.16) !important;
+        --color-fd-accent-foreground: var(--gb-fg0) !important;
+        --color-fd-ring: var(--gb-green) !important;
+    }
+
+    body {
+        background-color: var(--gb-bg0-hard) !important;
+        color: var(--gb-fg1) !important;
+    }
+
+    ::selection {
+        background: rgba(184, 187, 38, 0.28) !important;
+        color: var(--gb-fg0) !important;
+    }
+}
