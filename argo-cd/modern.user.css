@@ -14,7 +14,7 @@
   regexp("https?://(.*\\.)?argocd\\..*"),
   regexp("https?://(.*\\.)?gitops\\..*")
 {
-  /* Layout & Typography Tokens (aligned with multibox theme.yaml) */
+  /* Layout & Typography Tokens */
   :root {
     --modern-radius-xs: 6px;
     --modern-radius-sm: 8px;
@@ -113,7 +113,7 @@
     letter-spacing: -0.015em;
   }
 
-  /* Subtle section labels matching multibox typography */
+  /* Subtle section labels */
   .filters-group .filters-group__title,
   .argo-table-list__head,
   .application-summary__title,
