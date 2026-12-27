@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ✦ [Argo CD] Modern
 @namespace    github.com/koresent/userstyles
-@version      1.0.0
+@version      1.0.1
 @description  Modern rounded layout and UX improvements for Argo CD
 @author       Koresent
 @license      GPL-3.0
@@ -78,14 +78,12 @@
   .monaco-editor,
   .monaco-editor .view-lines,
   .monaco-editor .margin,
-  .application-status-panel__item-value__revision,
   .application-fullscreen-logs,
   .application-fullscreen-logs pre,
   .pod-logs-viewer,
   .pod-logs-viewer__content,
   .yaml-editor,
-  .keyboard-hint,
-  .resources-table__kind {
+  .keyboard-hint {
     font-family: var(--modern-font-mono) !important;
   }
 
@@ -174,22 +172,7 @@
     }
   }
 
-  /* Sidebar & Navigation */
-  .sidebar {
-    padding: 0 12px !important;
-  }
-
-  .sidebar__nav-item {
-    border-radius: var(--modern-radius-sm) !important;
-    margin: 2px 0 !important;
-    padding: 0 12px !important;
-    height: 38px !important;
-  }
-
-  .sidebar__nav-item:active {
-    transform: scale(0.985);
-  }
-
+  /* Top Bar & View Switcher */
   .top-bar,
   .page__top-bar {
     padding-left: 4px !important;
@@ -238,26 +221,25 @@
     border-radius: 999px !important;
   }
 
-  /* Containers, Cards & Status Panel */
+  /* Containers & Cards */
   body .white-box,
   body .help-box,
   body .argo-box,
   body .argo-box--dark,
-  body .application-status-panel,
   body .badge-panel,
   body .settings-overview__redirect-panel {
     border-radius: var(--modern-radius-lg) !important;
     box-shadow: var(--modern-shadow-sm) !important;
   }
 
+  body .application-status-panel {
+    border-radius: var(--modern-radius-md) !important;
+    box-shadow: var(--modern-shadow-sm) !important;
+  }
+
   body .white-box,
   body .help-box {
     padding: 18px 20px !important;
-  }
-
-  body .application-status-panel {
-    padding: 14px 18px !important;
-    gap: 12px;
   }
 
   body .login .login__box,
@@ -286,8 +268,9 @@
     padding: 4px 14px !important;
   }
 
-  .argo-table-list--clickable .argo-table-list__row:hover {
+  body .argo-table-list--clickable .argo-table-list__row:hover {
     transform: translateY(-2px);
+    box-shadow: var(--modern-shadow-md) !important;
   }
 
   .applications-list__entry {
@@ -362,6 +345,10 @@
     margin-left: 4px !important;
   }
 
+  .argo-split-button .argo-button + .argo-button {
+    margin-left: 0 !important;
+  }
+
   .argo-button:active:not(:disabled) {
     transform: scale(0.97) !important;
   }
@@ -383,6 +370,10 @@
   .argo-split-button {
     border-radius: var(--modern-radius-sm) !important;
     overflow: hidden;
+  }
+
+  .argo-split-button .argo-button {
+    border-radius: 0 !important;
   }
 
   .status-button,
@@ -505,7 +496,6 @@
 
   body .application-resource-tree__node {
     border-radius: var(--modern-radius-md) !important;
-    padding: 6px 10px !important;
   }
 
   .application-resource-tree__node:hover {
