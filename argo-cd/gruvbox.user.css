@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ✦ [Argo CD] Gruvbox Dark
 @namespace    github.com/koresent/userstyles
-@version      2.1.0
+@version      2.2.0
 @description  Gruvbox Dark theme for Argo CD
 @author       Koresent
 @license      GPL-3.0
@@ -627,7 +627,7 @@
   }
 
   .applications-tiles__field-label {
-    color: var(--gb-gray) !important;
+    color: var(--gb-fg3) !important;
   }
 
   .applications-tiles__field-value {
@@ -959,7 +959,8 @@
     color: var(--gb-fg) !important;
   }
 
-  .search-bar__input .keyboard-hint {
+  .search-bar__input .keyboard-hint,
+  .resources-list__search .keyboard-hint {
     background-color: var(--gb-bg1) !important;
     border-color: var(--gb-bg3) !important;
     color: var(--gb-fg3) !important;
@@ -1552,12 +1553,64 @@
     color: var(--gb-gray) !important;
   }
 
+  .status-button,
   .application-status-panel__item-value__status-button {
-    border-color: var(--gb-bg2) !important;
+    border-color: var(--gb-bg3) !important;
+    color: var(--gb-fg) !important;
   }
 
+  .status-button:hover,
   .application-status-panel__item-value__status-button:hover {
     background-color: var(--gb-bg2) !important;
+  }
+
+  /* Summary pie chart SVGs */
+  svg ellipse[fill="#18BE94" i],
+  svg path[fill="#18BE94" i],
+  svg circle[fill="#18BE94" i] {
+    fill: var(--gb-green) !important;
+  }
+
+  svg ellipse[fill="#0DADEA" i],
+  svg path[fill="#0DADEA" i],
+  svg circle[fill="#0DADEA" i] {
+    fill: var(--gb-blue) !important;
+  }
+
+  svg ellipse[fill="#766F94" i],
+  svg path[fill="#766F94" i],
+  svg circle[fill="#766F94" i] {
+    fill: var(--gb-purple) !important;
+  }
+
+  svg ellipse[fill="#E96D76" i],
+  svg path[fill="#E96D76" i],
+  svg circle[fill="#E96D76" i] {
+    fill: var(--gb-red) !important;
+  }
+
+  svg ellipse[fill="#F4C030" i],
+  svg path[fill="#F4C030" i],
+  svg circle[fill="#F4C030" i] {
+    fill: var(--gb-yellow) !important;
+  }
+
+  svg ellipse[fill="#CCD6DD" i],
+  svg path[fill="#CCD6DD" i],
+  svg circle[fill="#CCD6DD" i],
+  svg ellipse[fill="#8FA4B1" i],
+  svg path[fill="#8FA4B1" i],
+  svg circle[fill="#8FA4B1" i] {
+    fill: var(--gb-bg3) !important;
+  }
+
+  svg ellipse[stroke="#fff" i],
+  svg path[stroke="#fff" i],
+  svg circle[stroke="#fff" i],
+  svg ellipse[stroke="#ffffff" i],
+  svg path[stroke="#ffffff" i],
+  svg circle[stroke="#ffffff" i] {
+    stroke: var(--gb-bg1) !important;
   }
 
   /* Application Resource Tree & List */
