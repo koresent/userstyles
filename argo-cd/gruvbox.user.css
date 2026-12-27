@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ✦ [Argo CD] Gruvbox Dark
 @namespace    github.com/koresent/userstyles
-@version      2.2.0
+@version      2.3.0
 @description  Gruvbox Dark theme for Argo CD
 @author       Koresent
 @license      GPL-3.0
@@ -47,7 +47,7 @@
     --toastify-color-light: var(--gb-bg1);
     --toastify-color-dark: var(--gb-bg0-s);
     --toastify-color-info: var(--gb-blue);
-    --toastify-color-success: var(--gb-green);
+    --toastify-color-success: var(--gb-aqua);
     --toastify-color-warning: var(--gb-yellow);
     --toastify-color-error: var(--gb-red);
     --toastify-color-transparent: rgba(40, 40, 40, 0.85);
@@ -56,7 +56,7 @@
     --toastify-spinner-color: var(--gb-blue);
     --toastify-spinner-color-empty-area: var(--gb-bg2);
     --toastify-toast-background: var(--gb-bg1);
-    --toastify-color-progress-dark: var(--gb-orange);
+    --toastify-color-progress-dark: var(--gb-green);
 
     color-scheme: dark;
   }
@@ -208,7 +208,7 @@
   /* Inline status colors set directly by Argo CD React components */
   [style*="color: rgb(24, 190, 148)"],
   [style*="color:rgb(24,190,148)"] {
-    color: var(--gb-green) !important;
+    color: var(--gb-aqua) !important;
   }
 
   [style*="color: rgb(13, 173, 234)"],
@@ -244,7 +244,7 @@
   [style*="background-color: rgb(24, 190, 148)"],
   [style*="background-color:rgb(24,190,148)"],
   [style*="background: rgb(24, 190, 148)"] {
-    background-color: var(--gb-green) !important;
+    background-color: var(--gb-aqua) !important;
   }
 
   [style*="background-color: rgb(13, 173, 234)"],
@@ -287,6 +287,21 @@
     filter: sepia(0.35) saturate(0.45) brightness(1.08) hue-rotate(-14deg) !important;
   }
 
+  /* Tint Argo octopus logo and login emblem toward Gruvbox palette */
+  img[src*="assets/images/argo.png"],
+  img[src*="assets/images/logo.png"],
+  .sidebar__logo__character-logo,
+  .login .argo__logo,
+  .login__logo--argo {
+    filter: sepia(0.45) saturate(0.65) hue-rotate(18deg) brightness(0.92) contrast(0.95) !important;
+  }
+
+  .sidebar__logo__text-logo,
+  img[src*="assets/images/argologo.svg"],
+  .login__logo--neg {
+    filter: sepia(0.22) brightness(0.96) contrast(0.95) !important;
+  }
+
   /* Collapsed expandable fade (e.g. Annotations row) */
   .expandable--collapsed::after {
     background: linear-gradient(
@@ -302,7 +317,7 @@
   }
 
   .status-icon--success {
-    color: var(--gb-green) !important;
+    color: var(--gb-aqua) !important;
   }
 
   .status-icon--waiting,
@@ -367,7 +382,7 @@
   }
 
   .sidebar__nav-item--active i {
-    color: var(--gb-orange) !important;
+    color: var(--gb-green) !important;
   }
 
   /* Legacy vertical nav bar */
@@ -386,7 +401,7 @@
   }
 
   .nav-bar__item.active {
-    border-color: var(--gb-orange) !important;
+    border-color: var(--gb-green) !important;
     color: var(--gb-fg0) !important;
   }
 
@@ -458,7 +473,7 @@
   }
 
   .header h2 {
-    color: var(--gb-orange) !important;
+    color: var(--gb-green) !important;
   }
 
   .login-logout-button,
@@ -470,12 +485,12 @@
   .login-logout-button:hover,
   .theme-light .login-logout-button:hover,
   .theme-dark .login-logout-button:hover {
-    color: var(--gb-orange) !important;
+    color: var(--gb-green) !important;
   }
 
   .login-logout-button:focus {
-    color: var(--gb-orange) !important;
-    box-shadow: 0 0 0 0.1em var(--gb-orange) !important;
+    color: var(--gb-green) !important;
+    box-shadow: 0 0 0 0.1em var(--gb-green) !important;
   }
 
   .ui-banner {
@@ -500,7 +515,7 @@
 
   .applications-list__view-type i.selected,
   .application-details__view-type i.selected {
-    color: var(--gb-orange) !important;
+    color: var(--gb-green) !important;
   }
 
   /* Containers & Cards */
@@ -593,7 +608,7 @@
   }
 
   .applications-list__entry--health-Healthy {
-    border-left-color: var(--gb-green) !important;
+    border-left-color: var(--gb-aqua) !important;
   }
 
   .applications-list__entry--health-Progressing {
@@ -623,7 +638,7 @@
   }
 
   .applications-tiles__title-col .icon {
-    color: var(--gb-orange) !important;
+    color: var(--gb-green) !important;
   }
 
   .applications-tiles__field-label {
@@ -835,7 +850,7 @@
   }
 
   .action-button--transparent:hover {
-    color: var(--gb-orange) !important;
+    color: var(--gb-green) !important;
   }
 
   .action-button__background,
@@ -850,9 +865,9 @@
   .action-button--selected > .action-button__background,
   .action-button--dark:hover > .action-button__background,
   .action-button--selected.action-button--dark > .action-button__background {
-    background-color: var(--gb-orange-dim) !important;
-    border-color: var(--gb-orange) !important;
-    color: var(--gb-orange) !important;
+    background-color: var(--gb-green-dim) !important;
+    border-color: var(--gb-green) !important;
+    color: var(--gb-green) !important;
   }
 
   .action-button--disabled,
@@ -1286,7 +1301,7 @@
   }
 
   .popup-overlay .popup-container__icon > i.success {
-    color: var(--gb-green) !important;
+    color: var(--gb-aqua) !important;
   }
 
   .popup-overlay .popup-container__icon > i.failed {
@@ -1340,7 +1355,7 @@
 
   .alert--success,
   .alert--dark.alert--success {
-    background-color: var(--gb-green-dim) !important;
+    background-color: var(--gb-aqua-dim) !important;
   }
 
   .alert--warning {
@@ -1404,7 +1419,7 @@
   }
 
   .events-list__event--Normal {
-    border-left-color: var(--gb-green) !important;
+    border-left-color: var(--gb-aqua) !important;
   }
 
   .info-item,
@@ -1416,8 +1431,8 @@
 
   .info-item--colored,
   .info-item--dark.info-item--colored {
-    background-color: var(--gb-orange-dim) !important;
-    border-color: var(--gb-orange) !important;
+    background-color: var(--gb-green-dim) !important;
+    border-color: var(--gb-green) !important;
     color: var(--gb-fg0) !important;
   }
 
@@ -1453,7 +1468,7 @@
 
   .loading-bar__fill,
   .layout__loader .loader-inner > div {
-    background: var(--gb-orange) !important;
+    background: var(--gb-green) !important;
   }
 
   .spinner,
@@ -1545,7 +1560,7 @@
 
   .application-status-panel__item-value--Succeeded a,
   .application-status-panel__item-value--Succeeded a:focus {
-    color: var(--gb-green) !important;
+    color: var(--gb-aqua) !important;
   }
 
   .theme-light .application-status-panel__item-value__revision,
@@ -1568,7 +1583,7 @@
   svg ellipse[fill="#18BE94" i],
   svg path[fill="#18BE94" i],
   svg circle[fill="#18BE94" i] {
-    fill: var(--gb-green) !important;
+    fill: var(--gb-aqua) !important;
   }
 
   svg ellipse[fill="#0DADEA" i],
@@ -1703,14 +1718,14 @@
   .application-resource-tree__node--lower-section__pod-group__pod--healthy,
   .pod-view__node__pod--succeeded,
   .pod-view__node__pod--healthy {
-    background-color: var(--gb-green) !important;
+    background-color: var(--gb-aqua) !important;
   }
 
   .pod-view__node__pod--succeeded:hover,
   .pod-view__node__pod--healthy:hover,
   .application-resource-tree__node--lower-section__pod-group__pod--succeeded:hover,
   .application-resource-tree__node--lower-section__pod-group__pod--healthy:hover {
-    background-color: var(--gb-green-dim) !important;
+    background-color: var(--gb-aqua-dim) !important;
   }
 
   .application-resource-tree__node--lower-section__pod-group__pod--pending,
@@ -2046,7 +2061,7 @@
   }
 
   .appset-resource-node-preview__synced-icon {
-    color: var(--gb-green) !important;
+    color: var(--gb-aqua) !important;
   }
 
   .yaml-editor__buttons .argo-button--base-o,
@@ -2267,7 +2282,7 @@
   }
 
   .tabs__nav a.active i {
-    color: var(--gb-orange) !important;
+    color: var(--gb-green) !important;
   }
 
   .tabs__nav.transparent,
@@ -2277,7 +2292,7 @@
   }
 
   .tabs__indicator {
-    background: var(--gb-orange) !important;
+    background: var(--gb-green) !important;
   }
 
   .tabs .fa-stack[data-count]::after {
@@ -2313,7 +2328,7 @@
   .login__box h3,
   .login__box h4,
   .login__box h5 {
-    color: var(--gb-orange) !important;
+    color: var(--gb-green) !important;
   }
 
   .login__more-row a {
