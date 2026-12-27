@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ✦ [Argo CD] Gruvbox Dark
 @namespace    github.com/koresent/userstyles
-@version      2.3.2
+@version      2.3.3
 @description  Gruvbox Dark theme for Argo CD
 @author       Koresent
 @license      GPL-3.0
@@ -285,6 +285,21 @@
   /* Tint bundled blue-slate Kubernetes resource SVGs to warm Gruvbox cream */
   img[src*="assets/images/resources/"] {
     filter: sepia(0.95) saturate(1.1) hue-rotate(2deg) brightness(1.04) contrast(0.92) !important;
+  }
+
+  /* Match fallback circular resource badges (e.g. CNP, CR, Middleware) to tinted SVGs */
+  .application-resource-tree__node-kind-icon > div > span[style*="border-radius: 50%"],
+  .application-resource-list__kind-icon > div > span[style*="border-radius: 50%"],
+  span[style*="border-radius: 50%"][style*="background-color: rgb(143, 164, 177)"],
+  span[style*="border-radius: 50%"][style*="background-color:rgb(143,164,177)"] {
+    background-color: var(--gb-fg2) !important;
+  }
+
+  .application-resource-tree__node-kind-icon > div > span[style*="border-radius: 50%"] > span,
+  .application-resource-list__kind-icon > div > span[style*="border-radius: 50%"] > span,
+  span[style*="border-radius: 50%"][style*="background-color: rgb(143, 164, 177)"] > span,
+  span[style*="border-radius: 50%"][style*="background-color:rgb(143,164,177)"] > span {
+    color: var(--gb-bg-h) !important;
   }
 
   /* Tint Argo octopus logo and login emblem toward Gruvbox palette */
