@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ✦ [Argo CD] Modern
 @namespace    github.com/koresent/userstyles
-@version      1.0.1
+@version      1.0.2
 @description  Modern rounded layout and UX improvements for Argo CD
 @author       Koresent
 @license      GPL-3.0
@@ -116,7 +116,6 @@
   /* Subtle section labels matching multibox typography */
   .filters-group .filters-group__title,
   .argo-table-list__head,
-  .application-status-panel__item-name,
   .application-summary__title,
   .application-parameters__title,
   .application-sync-options__title {
@@ -232,9 +231,10 @@
     box-shadow: var(--modern-shadow-sm) !important;
   }
 
+  /* Keep full-bleed status panel flush with edges to avoid corner gaps */
   body .application-status-panel {
-    border-radius: var(--modern-radius-md) !important;
-    box-shadow: var(--modern-shadow-sm) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
   }
 
   body .white-box,
