@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ✦ [Argo CD] Gruvbox Dark
 @namespace    github.com/koresent/userstyles
-@version      2.3.0
+@version      2.3.1
 @description  Gruvbox Dark theme for Argo CD
 @author       Koresent
 @license      GPL-3.0
@@ -299,7 +299,7 @@
   .sidebar__logo__text-logo,
   img[src*="assets/images/argologo.svg"],
   .login__logo--neg {
-    filter: sepia(0.22) brightness(0.96) contrast(0.95) !important;
+    filter: brightness(0) saturate(100%) invert(91%) sepia(14%) saturate(468%) hue-rotate(3deg) brightness(98%) contrast(91%) !important;
   }
 
   /* Collapsed expandable fade (e.g. Annotations row) */
