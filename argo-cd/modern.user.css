@@ -1,0 +1,543 @@
+/* ==UserStyle==
+@name         ✦ [Argo CD] Modern
+@namespace    github.com/koresent/userstyles
+@version      1.0.0
+@description  Modern rounded layout and UX improvements for Argo CD
+@author       Koresent
+@license      GPL-3.0
+@homepageURL  https://github.com/koresent/userstyles
+@supportURL   https://github.com/koresent/userstyles/issues
+@updateURL    https://raw.githubusercontent.com/koresent/userstyles/refs/heads/main/argo-cd/modern.user.css
+==/UserStyle== */
+
+@-moz-document regexp("https?://(.*\\.)?argo\\..*"),
+  regexp("https?://(.*\\.)?argocd\\..*"),
+  regexp("https?://(.*\\.)?gitops\\..*")
+{
+  /* Layout & Typography Tokens (aligned with multibox theme.yaml) */
+  :root {
+    --modern-radius-xs: 6px;
+    --modern-radius-sm: 8px;
+    --modern-radius-md: 12px;
+    --modern-radius-lg: 16px;
+    --modern-radius-xl: 18px;
+    --modern-font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --modern-font-mono: "Maple Mono NF", ui-monospace, SFMono-Regular, monospace;
+    --modern-ease: 150ms cubic-bezier(0.2, 0, 0, 1);
+    --modern-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.16);
+    --modern-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.24);
+    --modern-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.36);
+    --modern-shadow-panel: 0 24px 64px rgba(0, 0, 0, 0.52);
+  }
+
+  /* Typography */
+  html,
+  body,
+  button,
+  input,
+  select,
+  textarea,
+  .top-bar,
+  .page__top-bar,
+  .sidebar,
+  .argo-button,
+  .argo-field,
+  .argo-textarea,
+  .argo-select,
+  .applications-tiles,
+  .argo-table-list,
+  .sliding-panel,
+  .popup-overlay,
+  .tippy-tooltip,
+  .Toastify__toast {
+    font-family: var(--modern-font-sans) !important;
+  }
+
+  /* Preserve Font Awesome and Argo icon font families */
+  .fa,
+  .fas,
+  .far,
+  .fab,
+  .fa-solid,
+  .fa-regular,
+  .fa-brands,
+  i[class*="fa-"],
+  .argo-icon,
+  i[class*="argo-icon-"] {
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", "FontAwesome", "argo-icon" !important;
+  }
+
+  i[class*="argo-icon-"] {
+    font-family: "argo-icon" !important;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp,
+  .monaco-editor,
+  .monaco-editor .view-lines,
+  .monaco-editor .margin,
+  .application-status-panel__item-value__revision,
+  .application-fullscreen-logs,
+  .application-fullscreen-logs pre,
+  .pod-logs-viewer,
+  .pod-logs-viewer__content,
+  .yaml-editor,
+  .keyboard-hint,
+  .resources-table__kind {
+    font-family: var(--modern-font-mono) !important;
+  }
+
+  /* Prevent layout jitter on numeric filter counts and table columns */
+  .filter__item span,
+  .filter__item div:last-child,
+  .applications-summary,
+  .application-status-panel__item-value,
+  .paginate {
+    font-variant-numeric: tabular-nums;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .top-bar__title,
+  .sliding-panel__header strong,
+  .popup-overlay .popup-container__header__normal {
+    letter-spacing: -0.015em;
+  }
+
+  /* Subtle section labels matching multibox typography */
+  .filters-group .filters-group__title,
+  .argo-table-list__head,
+  .application-status-panel__item-name,
+  .application-summary__title,
+  .application-parameters__title,
+  .application-sync-options__title {
+    letter-spacing: 0.06em !important;
+    font-weight: 700 !important;
+  }
+
+  /* Thin, rounded scrollbars */
+  * {
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+  }
+
+  /* Global motion hygiene */
+  .argo-button,
+  .sidebar__nav-item,
+  .filter__item,
+  .checkbox,
+  .argo-table-list__row,
+  .applications-tiles__item,
+  .application-resource-tree__node,
+  .search-bar__input,
+  .input-container .input,
+  .argo-dropdown__content a,
+  .autocomplete__items .autocomplete__item,
+  .tabs__indicator,
+  .sliding-panel__close,
+  .status-button,
+  .application-status-panel__item-value__status-button {
+    transition:
+      transform var(--modern-ease),
+      box-shadow var(--modern-ease),
+      border-color var(--modern-ease),
+      background-color var(--modern-ease),
+      color var(--modern-ease),
+      opacity var(--modern-ease) !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
+  /* Sidebar & Navigation */
+  .sidebar {
+    padding: 0 12px !important;
+  }
+
+  .sidebar__nav-item {
+    border-radius: var(--modern-radius-sm) !important;
+    margin: 2px 0 !important;
+    padding: 0 12px !important;
+    height: 38px !important;
+  }
+
+  .sidebar__nav-item:active {
+    transform: scale(0.985);
+  }
+
+  .top-bar,
+  .page__top-bar {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+  }
+
+  .top-bar__title {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+
+  .top-bar__breadcrumbs {
+    font-size: 13px !important;
+  }
+
+  .applications-list__view-type,
+  .application-details__view-type {
+    border-radius: var(--modern-radius-sm) !important;
+  }
+
+  .applications-list__view-type i,
+  .application-details__view-type i {
+    border-radius: var(--modern-radius-xs) !important;
+  }
+
+  /* Filters & Checkboxes */
+  .filter__item {
+    border-radius: var(--modern-radius-sm) !important;
+    padding: 4px 8px !important;
+    margin: 3px 0 !important;
+    min-height: 32px !important;
+  }
+
+  .filter__header,
+  .filters-group__title {
+    margin-bottom: 6px !important;
+  }
+
+  .checkbox,
+  .argo-checkbox input + span {
+    border-radius: var(--modern-radius-xs) !important;
+  }
+
+  .argo-checkbox-slide input + span,
+  .argo-checkbox-slide input + span::before {
+    border-radius: 999px !important;
+  }
+
+  /* Containers, Cards & Status Panel */
+  body .white-box,
+  body .help-box,
+  body .argo-box,
+  body .argo-box--dark,
+  body .application-status-panel,
+  body .badge-panel,
+  body .settings-overview__redirect-panel {
+    border-radius: var(--modern-radius-lg) !important;
+    box-shadow: var(--modern-shadow-sm) !important;
+  }
+
+  body .white-box,
+  body .help-box {
+    padding: 18px 20px !important;
+  }
+
+  body .application-status-panel {
+    padding: 14px 18px !important;
+    gap: 12px;
+  }
+
+  body .login .login__box,
+  body .login__box {
+    border-radius: var(--modern-radius-xl) !important;
+    box-shadow: var(--modern-shadow-panel) !important;
+  }
+
+  /* Application Tiles & Table Rows */
+  .applications-tiles {
+    gap: 12px;
+  }
+
+  body .argo-table-list__row:not(:hover):not(.selected):not(.applications-tiles__selected) {
+    border-radius: var(--modern-radius-md) !important;
+    box-shadow: var(--modern-shadow-sm) !important;
+  }
+
+  body .argo-table-list__row {
+    border-radius: var(--modern-radius-md) !important;
+    overflow: hidden;
+  }
+
+  .applications-tiles .argo-table-list__row {
+    margin: 0 !important;
+    padding: 4px 14px !important;
+  }
+
+  .argo-table-list--clickable .argo-table-list__row:hover {
+    transform: translateY(-2px);
+  }
+
+  .applications-list__entry {
+    border-left-width: 4px !important;
+  }
+
+  .applications-tiles__item {
+    padding: 14px 18px 14px 12px !important;
+  }
+
+  .applications-tiles__title-col {
+    margin-bottom: 6px !important;
+  }
+
+  .applications-list__title {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+  }
+
+  .applications-tiles__field-row {
+    line-height: 1.55 !important;
+    margin-bottom: 2px !important;
+  }
+
+  .applications-tiles__field-label {
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+  }
+
+  .applications-tiles__field-value {
+    font-size: 12.5px !important;
+  }
+
+  /* List & Resources Table Rows */
+  .argo-table-list:not(.applications-tiles) .argo-table-list__row {
+    margin: 6px 0 !important;
+    padding: 8px 14px !important;
+  }
+
+  .resources-table__row {
+    border-radius: var(--modern-radius-md) !important;
+    overflow: hidden;
+  }
+
+  .argo-table-list__head {
+    font-size: 11px !important;
+    padding: 6px 14px !important;
+  }
+
+  /* Status Bar */
+  .status-bar {
+    border-radius: 999px !important;
+    overflow: hidden;
+    height: 10px !important;
+  }
+
+  .status-bar__segment {
+    height: 100% !important;
+  }
+
+  /* Buttons & Action Controls */
+  .argo-button {
+    border-radius: var(--modern-radius-sm) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em;
+    padding: 7px 14px !important;
+  }
+
+  .top-bar .argo-button + .argo-button,
+  .page__top-bar .argo-button + .argo-button {
+    margin-left: 4px !important;
+  }
+
+  .argo-button:active:not(:disabled) {
+    transform: scale(0.97) !important;
+  }
+
+  .applications-tiles .argo-button,
+  .applications-list__entry .argo-button {
+    border-radius: 999px !important;
+    padding: 5px 12px !important;
+    font-size: 12px !important;
+    min-height: 30px !important;
+  }
+
+  .argo-button--short,
+  .action-button,
+  .action-button--small {
+    border-radius: var(--modern-radius-xs) !important;
+  }
+
+  .argo-split-button {
+    border-radius: var(--modern-radius-sm) !important;
+    overflow: hidden;
+  }
+
+  .status-button,
+  .application-status-panel__item-value__status-button {
+    border-radius: var(--modern-radius-xs) !important;
+  }
+
+  .applications-list__regex-toggle {
+    border-radius: var(--modern-radius-sm) !important;
+  }
+
+  /* Search Bar, Inputs & Dropdowns */
+  .search-bar__input,
+  .resources-list__search,
+  .applications-list__search,
+  .input-container .input,
+  .input-container--dark .input,
+  .argo-field__with-action-btn,
+  .select__value,
+  .tags-input {
+    border-radius: var(--modern-radius-sm) !important;
+    min-height: 34px;
+  }
+
+  .search-bar__input {
+    padding: 0 10px !important;
+    gap: 6px;
+  }
+
+  .search-bar__input .argo-field {
+    padding-right: 28px !important;
+  }
+
+  .search-bar__input .keyboard-hint,
+  .resources-list__search .keyboard-hint {
+    border-radius: var(--modern-radius-xs) !important;
+    padding: 1px 6px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+  }
+
+  body .argo-dropdown__content,
+  body .autocomplete__menu,
+  body .autocomplete__items,
+  body [id^="downshift-"][role="listbox"],
+  body .select__options,
+  body .menu {
+    border-radius: var(--modern-radius-md) !important;
+    box-shadow: var(--modern-shadow-md) !important;
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    padding: 4px !important;
+  }
+
+  .argo-dropdown__content a,
+  .autocomplete__items .autocomplete__item,
+  .select__option,
+  .menu__item {
+    border-radius: var(--modern-radius-xs) !important;
+  }
+
+  /* Sliding Panels, Popups, Tooltips & Toasts */
+  body .sliding-panel {
+    backdrop-filter: blur(4px);
+  }
+
+  body .sliding-panel__wrapper {
+    border-top-left-radius: var(--modern-radius-lg) !important;
+    border-bottom-left-radius: var(--modern-radius-lg) !important;
+    box-shadow: var(--modern-shadow-panel) !important;
+    overflow: hidden;
+  }
+
+  .sliding-panel__header {
+    padding: 14px 20px !important;
+  }
+
+  .sliding-panel__body {
+    padding: 16px 20px !important;
+  }
+
+  .sliding-panel__close {
+    border-radius: var(--modern-radius-sm) !important;
+  }
+
+  body .popup-overlay .popup-container {
+    border-radius: var(--modern-radius-lg) !important;
+    box-shadow: var(--modern-shadow-panel) !important;
+    overflow: hidden;
+  }
+
+  body .tippy-tooltip,
+  body .tooltip,
+  body .tooltip--dark {
+    border-radius: var(--modern-radius-sm) !important;
+    box-shadow: var(--modern-shadow-md) !important;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+  }
+
+  body .Toastify__toast {
+    border-radius: var(--modern-radius-md) !important;
+    box-shadow: var(--modern-shadow-md) !important;
+    backdrop-filter: blur(10px);
+  }
+
+  body .alert,
+  body .application-notice,
+  body .application-conditions__item {
+    border-radius: var(--modern-radius-md) !important;
+  }
+
+  /* Resource Tree Nodes & Labels */
+  body .application-resource-tree__node:not(.active),
+  body .application-resource-tree__node--expansion,
+  body .application-resource-tree__node--podgroup--expansion {
+    border-radius: var(--modern-radius-md) !important;
+    box-shadow: var(--modern-shadow-sm) !important;
+  }
+
+  body .application-resource-tree__node {
+    border-radius: var(--modern-radius-md) !important;
+    padding: 6px 10px !important;
+  }
+
+  .application-resource-tree__node:hover {
+    transform: translateY(-1px);
+  }
+
+  .application-resource-tree__node-label,
+  .application-labels .application-labels__item,
+  .application-parameters__label,
+  .application-summary__label,
+  .application-node-info__label {
+    border-radius: var(--modern-radius-xs) !important;
+    padding: 2px 7px !important;
+    font-size: 11.5px !important;
+  }
+
+  .pod-view__node__pod,
+  .application-resource-tree__node--lower-section__pod-group__pod {
+    border-radius: var(--modern-radius-xs) !important;
+  }
+
+  /* Code, YAML Editor & Expandable Details */
+  .yaml-editor__buttons .argo-button,
+  .monaco-editor {
+    border-radius: var(--modern-radius-sm) !important;
+  }
+
+  .expandable {
+    border-radius: var(--modern-radius-sm) !important;
+  }
+
+  .editable-panel__body {
+    padding-top: 8px !important;
+  }
+}
