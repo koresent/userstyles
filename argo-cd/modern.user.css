@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ✦ [Argo CD] Modern
 @namespace    github.com/koresent/userstyles
-@version      1.0.2
+@version      1.0.3
 @description  Modern rounded layout and UX improvements for Argo CD
 @author       Koresent
 @license      GPL-3.0
@@ -376,6 +376,14 @@
     border-radius: 0 !important;
   }
 
+  .argo-split-button__primary {
+    border-radius: var(--modern-radius-sm) 0 0 var(--modern-radius-sm) !important;
+  }
+
+  .argo-split-button__toggle {
+    border-radius: 0 var(--modern-radius-sm) var(--modern-radius-sm) 0 !important;
+  }
+
   .status-button,
   .application-status-panel__item-value__status-button {
     border-radius: var(--modern-radius-xs) !important;
@@ -496,6 +504,43 @@
 
   body .application-resource-tree__node {
     border-radius: var(--modern-radius-md) !important;
+  }
+
+  .application-resource-tree__node-kind-icon:not(.application-resource-tree__node-kind-icon--big) {
+    top: 4px !important;
+    bottom: 5px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px;
+  }
+
+  .application-resource-tree__node-kind-icon:not(.application-resource-tree__node-kind-icon--big) br {
+    display: none !important;
+  }
+
+  .application-resource-tree__node-kind-icon:not(.application-resource-tree__node-kind-icon--big) img {
+    height: 26px !important;
+    width: auto !important;
+  }
+
+  .application-resource-tree__node-kind-icon:not(.application-resource-tree__node-kind-icon--big) > div:first-child {
+    height: 26px !important;
+  }
+
+  .application-resource-tree__node-kind-icon:not(.application-resource-tree__node-kind-icon--big) > div:first-child > span {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  .application-resource-tree__node-kind {
+    line-height: 1.1 !important;
+    font-size: 10px !important;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .application-resource-tree__node:hover {
