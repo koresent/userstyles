@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ✦ [Argo CD] Gruvbox Dark
 @namespace    github.com/koresent/userstyles
-@version      2.0.0
+@version      2.1.0
 @description  Gruvbox Dark theme for Argo CD
 @author       Koresent
 @license      GPL-3.0
@@ -77,7 +77,10 @@
 
   .application-details__tree,
   .applications-list,
-  .page__content-wrapper {
+  .page__content-wrapper,
+  .cd-layout,
+  .theme-dark .cd-layout,
+  .theme-light .cd-layout {
     background-color: var(--gb-bg-h) !important;
   }
 
@@ -134,8 +137,17 @@
   .applications-table .applications-list__table-row__overlay-link:hover,
   .applications-table .applications-list__table-row__overlay-link:focus,
   .applications-table .applications-list__table-row__overlay-link:visited,
-  .applications-table .applications-list__table-row__overlay-link:active {
+  .applications-table .applications-list__table-row__overlay-link:active,
+  .resources-table__row__overlay-link,
+  .resources-table__row__overlay-link:hover,
+  .resources-table__row__overlay-link:focus,
+  .resources-table__row__overlay-link:visited,
+  .resources-table__row__overlay-link:active {
     color: inherit !important;
+  }
+
+  .resources-table__kind {
+    color: var(--gb-gray) !important;
   }
 
   h1,
@@ -226,6 +238,62 @@
   [style*="color: rgb(143, 164, 177)"],
   [style*="color:rgb(143,164,177)"] {
     color: var(--gb-gray) !important;
+  }
+
+  /* Inline status backgrounds (status bar segments, resource badges) */
+  [style*="background-color: rgb(24, 190, 148)"],
+  [style*="background-color:rgb(24,190,148)"],
+  [style*="background: rgb(24, 190, 148)"] {
+    background-color: var(--gb-green) !important;
+  }
+
+  [style*="background-color: rgb(13, 173, 234)"],
+  [style*="background-color:rgb(13,173,234)"],
+  [style*="background: rgb(13, 173, 234)"] {
+    background-color: var(--gb-blue) !important;
+  }
+
+  [style*="background-color: rgb(118, 111, 148)"],
+  [style*="background-color:rgb(118,111,148)"],
+  [style*="background: rgb(118, 111, 148)"] {
+    background-color: var(--gb-purple) !important;
+  }
+
+  [style*="background-color: rgb(233, 109, 118)"],
+  [style*="background-color:rgb(233,109,118)"],
+  [style*="background: rgb(233, 109, 118)"] {
+    background-color: var(--gb-red) !important;
+  }
+
+  [style*="background-color: rgb(244, 192, 48)"],
+  [style*="background-color:rgb(244,192,48)"],
+  [style*="background: rgb(244, 192, 48)"],
+  [style*="background-color: rgb(255, 206, 37)"],
+  [style*="background-color:rgb(255,206,37)"] {
+    background-color: var(--gb-yellow) !important;
+  }
+
+  [style*="background-color: rgb(204, 214, 221)"],
+  [style*="background-color:rgb(204,214,221)"],
+  [style*="background-color: rgb(143, 164, 177)"],
+  [style*="background-color:rgb(143,164,177)"],
+  [style*="background-color: rgb(73, 87, 99)"],
+  [style*="background-color:rgb(73,87,99)"] {
+    background-color: var(--gb-bg3) !important;
+  }
+
+  /* Tint bundled blue-slate Kubernetes resource SVGs to warm Gruvbox */
+  img[src*="assets/images/resources/"] {
+    filter: sepia(0.35) saturate(0.45) brightness(1.08) hue-rotate(-14deg) !important;
+  }
+
+  /* Collapsed expandable fade (e.g. Annotations row) */
+  .expandable--collapsed::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(60, 56, 54, 0) 35%,
+      var(--gb-bg1) 100%
+    ) !important;
   }
 
   /* Status Icons */
@@ -335,8 +403,12 @@
   /* Top Bar & Header */
   .top-bar,
   .theme-light .top-bar,
-  .theme-dark .top-bar {
+  .theme-dark .top-bar,
+  .page__top-bar,
+  .theme-light .page__top-bar,
+  .theme-dark .page__top-bar {
     background: var(--gb-bg0-s) !important;
+    background-color: var(--gb-bg0-s) !important;
     border-color: var(--gb-bg2) !important;
     border-bottom: 1px solid var(--gb-bg2) !important;
   }
@@ -435,12 +507,15 @@
   .white-box,
   .theme-light .white-box,
   .theme-dark .white-box,
+  .help-box,
+  .theme-light .help-box,
+  .theme-dark .help-box,
   .argo-box,
   .argo-box--dark,
   .application-status-panel,
   .theme-light .application-status-panel,
   .theme-dark .application-status-panel {
-    background-color: var(--gb-bg) !important;
+    background-color: var(--gb-bg1) !important;
     color: var(--gb-fg) !important;
     border: 1px solid var(--gb-bg2) !important;
     box-shadow: none !important;
@@ -488,7 +563,7 @@
   .argo-table-list__row,
   .theme-light .argo-table-list__row,
   .theme-dark .argo-table-list__row {
-    background-color: var(--gb-bg) !important;
+    background-color: var(--gb-bg1) !important;
     color: var(--gb-fg) !important;
     border-top: 1px solid var(--gb-bg2) !important;
     border-right: 1px solid var(--gb-bg2) !important;
@@ -502,7 +577,7 @@
   }
 
   .argo-table-list--clickable .argo-table-list__row:hover {
-    background-color: var(--gb-bg0-s) !important;
+    background-color: var(--gb-bg2) !important;
     box-shadow: 0 0 0 1px var(--gb-green) !important;
   }
 
@@ -905,11 +980,27 @@
   .menu,
   .menu--dark,
   .autocomplete__items,
-  .autocomplete__items--dark {
+  .autocomplete__items--dark,
+  .autocomplete__menu,
+  [id^="downshift-"][role="listbox"] {
     background-color: var(--gb-bg1) !important;
     border: 1px solid var(--gb-bg2) !important;
     color: var(--gb-fg) !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  .autocomplete__menu .select__option,
+  .autocomplete__menu [role="option"] {
+    background-color: transparent !important;
+    color: var(--gb-fg) !important;
+  }
+
+  .autocomplete__menu .select__option:hover,
+  .autocomplete__menu .select__option[aria-selected="true"],
+  .autocomplete__menu [role="option"]:hover,
+  .autocomplete__menu [role="option"][aria-selected="true"] {
+    background-color: var(--gb-bg2) !important;
+    color: var(--gb-fg0) !important;
   }
 
   .select__search {
@@ -966,6 +1057,11 @@
   }
 
   /* Checkboxes, Radios & Toggle Switches */
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--gb-green) !important;
+  }
+
   .checkbox {
     background-color: var(--gb-bg) !important;
     border: 2px solid var(--gb-bg4) !important;
@@ -985,6 +1081,13 @@
     color: var(--gb-bg) !important;
   }
 
+  /* Argo CD keeps the native checkbox visually above the span without opacity: 0 */
+  .argo-checkbox input,
+  .argo-radio input,
+  .argo-checkbox-slide input {
+    opacity: 0 !important;
+  }
+
   .argo-checkbox input + span {
     background-color: var(--gb-bg) !important;
     border-color: var(--gb-bg4) !important;
@@ -993,6 +1096,10 @@
   .argo-checkbox input:checked + span {
     background-color: var(--gb-green) !important;
     border-color: var(--gb-green) !important;
+    color: var(--gb-bg) !important;
+  }
+
+  .argo-checkbox input:checked + span i {
     color: var(--gb-bg) !important;
   }
 
@@ -1368,7 +1475,12 @@
   }
 
   .status-bar {
+    background-color: var(--gb-bg1) !important;
     border-color: var(--gb-bg2) !important;
+  }
+
+  .status-bar__segment:not(:first-child) {
+    border-left-color: var(--gb-bg-h) !important;
   }
 
   /* Application Status Panel */
@@ -1464,7 +1576,7 @@
   .application-resource-tree__node,
   .theme-light .application-resource-tree__node,
   .theme-dark .application-resource-tree__node {
-    background-color: var(--gb-bg) !important;
+    background-color: var(--gb-bg1) !important;
     color: var(--gb-fg) !important;
     border: 1px solid var(--gb-bg2) !important;
     box-shadow: none !important;
@@ -1887,7 +1999,129 @@
   .yaml-editor__buttons .argo-button--base-o,
   .theme-light .yaml-editor__buttons .argo-button--base-o,
   .theme-dark .yaml-editor__buttons .argo-button--base-o {
-    background-color: var(--gb-bg) !important;
+    background-color: var(--gb-bg1) !important;
+  }
+
+  /* Monaco Editor (YAML Manifest & Diff) */
+  .monaco-editor,
+  .monaco-editor-background,
+  .monaco-editor .margin,
+  .monaco-editor .inputarea.ime-input {
+    background-color: var(--gb-bg-h) !important;
+    color: var(--gb-fg) !important;
+  }
+
+  .monaco-editor .line-numbers {
+    color: var(--gb-bg4) !important;
+  }
+
+  .monaco-editor .current-line-number {
+    color: var(--gb-fg0) !important;
+  }
+
+  .monaco-editor .view-overlays .current-line,
+  .monaco-editor .view-overlays .current-line-margin {
+    border-color: var(--gb-bg1) !important;
+  }
+
+  .monaco-editor .selected-text {
+    background-color: var(--gb-bg2) !important;
+  }
+
+  .monaco-editor .selection-anchor {
+    background-color: var(--gb-blue) !important;
+  }
+
+  .monaco-editor .detected-link,
+  .monaco-editor .detected-link-active {
+    color: var(--gb-aqua) !important;
+    text-decoration-color: var(--gb-aqua-dim) !important;
+  }
+
+  .monaco-editor .mtk1 {
+    color: var(--gb-fg) !important;
+  }
+
+  .monaco-editor .mtk2 {
+    color: var(--gb-bg) !important;
+  }
+
+  .monaco-editor .mtk3,
+  .monaco-editor .mtk11,
+  .monaco-editor .mtk14,
+  .monaco-editor .mtk20 {
+    color: var(--gb-red) !important;
+  }
+
+  .monaco-editor .mtk4,
+  .monaco-editor .mtk21,
+  .monaco-editor .mtk23 {
+    color: var(--gb-blue) !important;
+  }
+
+  .monaco-editor .mtk5 {
+    color: var(--gb-green) !important;
+  }
+
+  .monaco-editor .mtk6,
+  .monaco-editor .mtk12,
+  .monaco-editor .mtk18,
+  .monaco-editor .mtk19 {
+    color: var(--gb-purple) !important;
+  }
+
+  .monaco-editor .mtk7,
+  .monaco-editor .mtk10,
+  .monaco-editor .mtk16 {
+    color: var(--gb-gray) !important;
+  }
+
+  .monaco-editor .mtk8 {
+    color: var(--gb-orange) !important;
+  }
+
+  .monaco-editor .mtk9 {
+    color: var(--gb-fg2) !important;
+  }
+
+  .monaco-editor .mtk13 {
+    color: var(--gb-yellow) !important;
+  }
+
+  .monaco-editor .mtk15,
+  .monaco-editor .mtk22 {
+    color: var(--gb-aqua) !important;
+  }
+
+  .monaco-editor .mtk17 {
+    color: var(--gb-fg4) !important;
+  }
+
+  .monaco-editor .mtk24 {
+    color: var(--gb-blue-dim) !important;
+  }
+
+  .monaco-editor .bracket-highlighting-0,
+  .monaco-editor .bracket-highlighting-3,
+  .monaco-editor .bracket-highlighting-6,
+  .monaco-editor .bracket-highlighting-9,
+  .monaco-editor .bracket-highlighting-12 {
+    color: var(--gb-yellow) !important;
+  }
+
+  .monaco-editor .bracket-highlighting-1,
+  .monaco-editor .bracket-highlighting-4,
+  .monaco-editor .bracket-highlighting-7,
+  .monaco-editor .bracket-highlighting-10,
+  .monaco-editor .bracket-highlighting-13 {
+    color: var(--gb-purple) !important;
+  }
+
+  .monaco-editor .bracket-highlighting-2,
+  .monaco-editor .bracket-highlighting-5,
+  .monaco-editor .bracket-highlighting-8,
+  .monaco-editor .bracket-highlighting-11 {
+    color: var(--gb-blue) !important;
   }
 
   .application-fullscreen-logs,
