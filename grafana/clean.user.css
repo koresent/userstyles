@@ -1,0 +1,38 @@
+/* ==UserStyle==
+@name         ✦ [Grafana] Clean
+@namespace    github.com/koresent/userstyles
+@version      1.0.0
+@description  Hides cloud, enterprise, AI assistant, advisor, and promo clutter from Grafana
+@author       Koresent
+@license      GPL-3.0
+@homepageURL  https://github.com/koresent/userstyles
+@supportURL   https://github.com/koresent/userstyles/issues
+@updateURL    https://raw.githubusercontent.com/koresent/userstyles/refs/heads/main/grafana/clean.user.css
+==/UserStyle== */
+
+@-moz-document domain("vis.umbra.team") {
+    /* Cloud / AI sidebar items */
+    li[data-nav-id="plugin-page-grafana-assistant-app"], /* Grafana Assistant */
+    li[data-nav-id="plugin-page-grafana-advisor-app"],   /* Grafana Advisor */
+
+    /* Top toolbar buttons */
+    button[data-testid="extension-toolbar-button-open"], /* Open Grafana Assistant */
+    button[aria-label="Open Grafana Assistant"],
+    button[aria-label="Help"],
+    button[aria-label="News"],
+    button[aria-label="What's new"],
+    button[aria-label="Feedback"],
+
+    /* Cloud, Enterprise, and upgrade promo links */
+    a[href*="grafana.com/products/cloud"],
+    a[href*="grafana.com/pricing"],
+    a[href*="grafana.com/auth/sign-up"],
+    a[href*="/admin/upgrading"],
+    a[href*="utm_source=grafana_oss"],
+    [data-testid*="news-feed" i],
+    [data-testid*="upgrade" i],
+    [data-testid*="license-banner" i],
+    [data-testid*="grafana-cloud" i] {
+        display: none !important;
+    }
+}
