@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ✦ [Grafana] Gruvbox Dark
 @namespace    github.com/koresent/userstyles
-@version      1.0.0
+@version      1.1.0
 @description  Gruvbox Dark theme with Inter and Maple Mono NF typography for Grafana
 @author       Koresent
 @license      GPL-3.0
@@ -810,27 +810,35 @@
     background-color: var(--gb-bg0-s) !important;
   }
 
-  main a[href="/admin/general"],
-  main a[href="/admin/plugins"],
-  main a[href="/admin/access"],
-  main a[href="/connections/add-new-connection"],
-  main a[href="/connections/datasources"],
-  main a[href^="/a/grafana-"] {
+  /* Real outer card container on /admin, /connections, /drilldown, and /alerting */
+  div:has(> [data-testid="data-testid Card heading"]) {
     background-color: var(--gb-bg) !important;
     border: 1px solid var(--gb-bg2) !important;
     border-radius: var(--gb-radius-md) !important;
-    color: var(--gb-fg) !important;
     transition: background-color var(--gb-ease), border-color var(--gb-ease) !important;
   }
 
-  main a[href="/admin/general"]:hover,
-  main a[href="/admin/plugins"]:hover,
-  main a[href="/admin/access"]:hover,
-  main a[href="/connections/add-new-connection"]:hover,
-  main a[href="/connections/datasources"]:hover,
-  main a[href^="/a/grafana-"]:hover {
+  div:has(> [data-testid="data-testid Card heading"]):hover {
     background-color: var(--gb-bg0-s) !important;
     border-color: var(--gb-green) !important;
+  }
+
+  [data-testid="data-testid Card heading"] > a {
+    background: transparent !important;
+    border: none !important;
+    color: var(--gb-fg0) !important;
+  }
+
+  /* Alerting onboarding card background and illustration dimming */
+  section:has([data-testid*="welcome-cta-link"]) {
+    background-color: var(--gb-bg) !important;
+    border: 1px solid var(--gb-bg2) !important;
+    border-radius: var(--gb-radius-md) !important;
+  }
+
+  [role="tabpanel"] img,
+  [role="tabpanel"] svg[width] {
+    border-radius: var(--gb-radius-sm) !important;
   }
 
   /* Tabs (Alerting "Get started", etc.) */
