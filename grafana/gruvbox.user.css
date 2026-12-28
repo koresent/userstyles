@@ -516,7 +516,15 @@
   [style*="background: #8ec07c"],
   [style*="background-color: #8ec07c"],
   [style*="background: #8ec07c"] *,
-  [style*="background-color: #8ec07c"] * {
+  [style*="background-color: #8ec07c"] *,
+  [style*="background: rgb(251, 73, 52)"],
+  [style*="background-color: rgb(251, 73, 52)"],
+  [style*="background: rgb(251, 73, 52)"] *,
+  [style*="background-color: rgb(251, 73, 52)"] *,
+  [style*="background: #fb4934"],
+  [style*="background-color: #fb4934"],
+  [style*="background: #fb4934"] *,
+  [style*="background-color: #fb4934"] * {
     color: var(--gb-bg-h) !important;
   }
 
