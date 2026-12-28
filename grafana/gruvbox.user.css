@@ -765,4 +765,85 @@
     border-radius: var(--gb-radius-sm) !important;
     border-color: var(--gb-bg2) !important;
   }
+
+  [data-testid="data-testid Alert info"],
+  [data-testid="Alert info"] {
+    background-color: rgba(69, 133, 136, 0.16) !important;
+    border: 1px solid var(--gb-blue-dim) !important;
+    color: var(--gb-fg) !important;
+  }
+
+  [data-testid="data-testid Alert warning"],
+  [data-testid="Alert warning"] {
+    background-color: rgba(215, 153, 33, 0.16) !important;
+    border: 1px solid var(--gb-yellow-dim) !important;
+    color: var(--gb-fg) !important;
+  }
+
+  [data-testid="data-testid Alert error"],
+  [data-testid="Alert error"] {
+    background-color: rgba(204, 36, 29, 0.16) !important;
+    border: 1px solid var(--gb-red-dim) !important;
+    color: var(--gb-fg) !important;
+  }
+
+  [data-testid="data-testid Alert success"],
+  [data-testid="Alert success"] {
+    background-color: rgba(152, 151, 26, 0.16) !important;
+    border: 1px solid var(--gb-green-dim) !important;
+    color: var(--gb-fg) !important;
+  }
+
+  /* Explore query editor, outline panel, and empty state */
+  [class*="-queryContainer"],
+  [data-testid="explore-no-data"],
+  [class*="-no-data-card"] {
+    background-color: var(--gb-bg) !important;
+    border: 1px solid var(--gb-bg2) !important;
+    border-radius: var(--gb-radius-md) !important;
+    color: var(--gb-fg) !important;
+  }
+
+  /* Navigation cards on /admin, /connections, /drilldown, and /alerting */
+  [data-testid="data-testid navigation mega-menu"],
+  [data-testid*="navigation mega-menu"] {
+    background-color: var(--gb-bg0-s) !important;
+  }
+
+  main a[href="/admin/general"],
+  main a[href="/admin/plugins"],
+  main a[href="/admin/access"],
+  main a[href="/connections/add-new-connection"],
+  main a[href="/connections/datasources"],
+  main a[href^="/a/grafana-"] {
+    background-color: var(--gb-bg) !important;
+    border: 1px solid var(--gb-bg2) !important;
+    border-radius: var(--gb-radius-md) !important;
+    color: var(--gb-fg) !important;
+    transition: background-color var(--gb-ease), border-color var(--gb-ease) !important;
+  }
+
+  main a[href="/admin/general"]:hover,
+  main a[href="/admin/plugins"]:hover,
+  main a[href="/admin/access"]:hover,
+  main a[href="/connections/add-new-connection"]:hover,
+  main a[href="/connections/datasources"]:hover,
+  main a[href^="/a/grafana-"]:hover {
+    background-color: var(--gb-bg0-s) !important;
+    border-color: var(--gb-green) !important;
+  }
+
+  /* Tabs (Alerting "Get started", etc.) */
+  [role="tab"] {
+    color: var(--gb-fg3) !important;
+  }
+
+  [role="tab"][aria-selected="true"] {
+    color: var(--gb-fg0) !important;
+    border-bottom-color: var(--gb-green) !important;
+  }
+
+  [role="tab"][aria-selected="true"]::before {
+    background-color: var(--gb-green) !important;
+  }
 }

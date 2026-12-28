@@ -11,9 +11,23 @@
 ==/UserStyle== */
 
 @-moz-document domain("vis.umbra.team") {
-    /* Cloud / AI sidebar items */
+    /* Cloud / AI sidebar items and cards */
     li[data-nav-id="plugin-page-grafana-assistant-app"], /* Grafana Assistant */
     li[data-nav-id="plugin-page-grafana-advisor-app"],   /* Grafana Advisor */
+    a[href="/a/grafana-advisor-app"],                    /* Advisor card on /admin */
+
+    /* Redundant onboarding info banner on /admin */
+    [data-testid="data-testid Alert info"]:has(a[href="/connections"]),
+
+    /* Alerting Cloud promo cards (Synthetic Monitoring, IRM/OnCall) */
+    [data-testid*="synthetic" i][data-testid*="promo" i],
+    [data-testid*="irm" i][data-testid*="promo" i],
+    div:has(> div > a[href*="grafana.com/products/cloud/synthetic"]),
+    div:has(> div > a[href*="grafana.com/products/cloud/irm"]),
+    div:has(> div > a[href*="grafana.com/products/cloud/oncall"]),
+    div:has(> a[href*="synthetic-monitoring"]),
+    div:has(> a[href*="grafana.com/products/cloud/irm"]),
+    a[href*="grafana.com/tutorials/alerting-get-started"],
 
     /* Top toolbar buttons */
     button[data-testid="extension-toolbar-button-open"], /* Open Grafana Assistant */
