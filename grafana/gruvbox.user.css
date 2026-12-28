@@ -164,18 +164,40 @@
 
   [data-testid="data-testid Nav menu item"] {
     color: var(--gb-fg2) !important;
-    border-radius: var(--gb-radius-sm) !important;
-    transition: background-color var(--gb-ease), color var(--gb-ease) !important;
+    background-color: transparent !important;
+    transition: color var(--gb-ease) !important;
   }
 
   [data-testid="data-testid Nav menu item"]:hover {
-    background-color: var(--gb-bg1) !important;
+    background-color: transparent !important;
     color: var(--gb-fg0) !important;
   }
 
   [data-testid="data-testid Nav menu item"][aria-current="page"] {
-    background-color: var(--gb-bg1) !important;
+    background-color: transparent !important;
     color: var(--gb-green) !important;
+  }
+
+  /* Single clean pill on the outer row instead of double nested highlight */
+  li[data-nav-id] > div {
+    border-radius: var(--gb-radius-sm) !important;
+    transition: background-color var(--gb-ease) !important;
+  }
+
+  li[data-nav-id] > div:hover {
+    background-color: var(--gb-bg1) !important;
+  }
+
+  li[data-nav-id] > div:has([aria-current="page"]) {
+    background-color: var(--gb-bg1) !important;
+    box-shadow: inset 3px 0 0 var(--gb-green) !important;
+  }
+
+  li[data-nav-id] > div::before,
+  li[data-nav-id] > div > div::before,
+  [data-testid="data-testid Nav menu item"]::before {
+    background: var(--gb-green) !important;
+    background-image: none !important;
   }
 
   /* Links */
