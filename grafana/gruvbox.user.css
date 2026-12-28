@@ -348,19 +348,165 @@
     border-radius: var(--gb-radius-sm) !important;
   }
 
-  /* Dashboard browser tag pills (replace black/neon default colors with Gruvbox) */
+  /* Dashboard browser tag pills mapped to nearest Gruvbox Dark hues */
   [data-testid^="data-testid browse dashboards row"] ul > li > button {
-    background-color: var(--gb-bg1) !important;
-    border: 1px solid var(--gb-bg2) !important;
-    color: var(--gb-fg2) !important;
+    --tag-text: var(--gb-fg0) !important;
+    color: var(--gb-fg0) !important;
+    border: 1px solid rgba(251, 241, 199, 0.14) !important;
     border-radius: var(--gb-radius-xs) !important;
-    transition: background-color var(--gb-ease), border-color var(--gb-ease), color var(--gb-ease) !important;
+    transition: filter var(--gb-ease), border-color var(--gb-ease) !important;
   }
 
   [data-testid^="data-testid browse dashboards row"] ul > li > button:hover {
+    filter: brightness(1.12);
+    border-color: var(--gb-fg3) !important;
+  }
+
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#890F02"],
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#58140C"] {
+    --tag-background: #9d0006 !important;
+    background-color: #9d0006 !important;
+  }
+
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#D32D20"],
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#BF1B00"] {
+    --tag-background: var(--gb-red-dim) !important;
+    background-color: var(--gb-red-dim) !important;
+  }
+
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#AE561A"] {
+    --tag-background: var(--gb-orange-dim) !important;
+    background-color: var(--gb-orange-dim) !important;
+  }
+
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#517A00"] {
+    --tag-background: var(--gb-green-dim) !important;
+    background-color: var(--gb-green-dim) !important;
+  }
+
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#4C7A3F"] {
+    --tag-background: var(--gb-aqua-dim) !important;
+    background-color: var(--gb-aqua-dim) !important;
+  }
+
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#2F4F4F"],
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#2F575E"] {
+    --tag-background: var(--gb-blue-dim) !important;
+    background-color: var(--gb-blue-dim) !important;
+  }
+
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#0A437C"],
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#0E4AB4"],
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#052B51"] {
+    --tag-background: #076678 !important;
+    background-color: #076678 !important;
+  }
+
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#705DA0"],
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#7662B1"],
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#584477"] {
+    --tag-background: var(--gb-purple-dim) !important;
+    background-color: var(--gb-purple-dim) !important;
+  }
+
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#B240A2"],
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#8A2EB8"],
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#6D1F62"],
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#511749"] {
+    --tag-background: #8f3f71 !important;
+    background-color: #8f3f71 !important;
+  }
+
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#6E6E6E"] {
+    --tag-background: var(--gb-bg3) !important;
+    background-color: var(--gb-bg3) !important;
+  }
+
+  [data-testid^="data-testid browse dashboards row"] ul > li > button[style*="#000000"] {
+    --tag-background: var(--gb-bg2) !important;
     background-color: var(--gb-bg2) !important;
-    border-color: var(--gb-green) !important;
-    color: var(--gb-fg0) !important;
+  }
+
+  /* React Data Grid table panels (Drive Inventory, Applications Status, SMART Attributes) */
+  .rdg {
+    --rdg-background-color: var(--gb-bg) !important;
+    --rdg-header-background-color: var(--gb-bg0-s) !important;
+    --rdg-row-hover-background-color: rgba(60, 56, 54, 0.55) !important;
+    --rdg-border-color: var(--gb-bg2) !important;
+    --rdg-color: var(--gb-fg) !important;
+    background-color: var(--gb-bg) !important;
+    border-color: var(--gb-bg2) !important;
+    color: var(--gb-fg) !important;
+  }
+
+  .rdg-header-row {
+    background-color: var(--gb-bg0-s) !important;
+    color: var(--gb-fg2) !important;
+  }
+
+  .rdg-cell:not([style*="background-color"]) {
+    background-color: var(--gb-bg) !important;
+    border-color: var(--gb-bg1) !important;
+    color: var(--gb-fg) !important;
+  }
+
+  /* Timeseries table legend headers */
+  [data-testid="viz-layout-legend"] thead th,
+  [data-testid="viz-layout-legend"] thead {
+    color: var(--gb-green) !important;
+  }
+
+  /* Template variable labels and dropdown values (Blackbox, Loki Viewer, etc.) */
+  [data-testid*="Dashboard template variables submenu"] label,
+  [data-testid*="Dashboard template variables submenu"] [data-testid*="Switch container"],
+  [data-testid*="Dashboard template variables Variable Value DropDown"] {
+    background-color: var(--gb-bg0-s) !important;
+    border-color: var(--gb-bg2) !important;
+    color: var(--gb-fg) !important;
+  }
+
+  /* Sidebar expand/collapse icons and panel background accents */
+  [data-testid*="navigation mega-menu"] button,
+  [data-testid*="Nav toolbar"] button {
+    color: var(--gb-fg3) !important;
+  }
+
+  [data-testid*="navigation mega-menu"] a {
+    color: var(--gb-fg2) !important;
+  }
+
+  [data-testid*="navigation mega-menu"] a[aria-current="page"] {
+    color: var(--gb-green) !important;
+  }
+
+  [data-testid="Sidebar container"],
+  #sidebar-container {
+    border-color: var(--gb-bg2) !important;
+  }
+
+  /* Legend series swatch remapping to Gruvbox */
+  [data-testid="series-icon"][style*="rgb(242, 204, 12)"] {
+    background-color: var(--gb-yellow) !important;
+  }
+
+  [data-testid="series-icon"][style*="rgb(87, 148, 242)"] {
+    background-color: var(--gb-blue) !important;
+  }
+
+  [data-testid="series-icon"][style*="rgb(255, 152, 48)"] {
+    background-color: var(--gb-orange) !important;
+  }
+
+  [data-testid="series-icon"][style*="rgb(242, 73, 92)"] {
+    background-color: var(--gb-red) !important;
+  }
+
+  [data-testid="series-icon"][style*="rgb(184, 119, 217)"] {
+    background-color: var(--gb-purple) !important;
+  }
+
+  [data-testid="series-icon"][style*="rgb(115, 191, 105)"] {
+    background-color: var(--gb-green) !important;
   }
 
   /* Info icons and browse row icons */
