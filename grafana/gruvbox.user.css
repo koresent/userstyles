@@ -175,16 +175,16 @@
 
   [data-testid="data-testid Nav menu item"][aria-current="page"] {
     background-color: var(--gb-bg1) !important;
-    color: var(--gb-yellow) !important;
+    color: var(--gb-green) !important;
   }
 
   /* Links */
   a {
-    color: var(--gb-aqua);
+    color: var(--gb-green);
   }
 
   a:hover {
-    color: var(--gb-yellow);
+    color: var(--gb-fg0);
   }
 
   [data-testid*="breadcrumb" i] {
@@ -265,8 +265,8 @@
   input[class*="-input-input"]:focus,
   textarea[class*="-input-input"]:focus,
   select:focus {
-    border-color: var(--gb-blue) !important;
-    box-shadow: 0 0 0 2px rgba(131, 165, 152, 0.25) !important;
+    border-color: var(--gb-green) !important;
+    box-shadow: 0 0 0 2px rgba(184, 187, 38, 0.25) !important;
     outline: none !important;
   }
 
@@ -276,8 +276,8 @@
   }
 
   [data-testid="data-testid Switch container"] input:checked + label {
-    background-color: var(--gb-aqua-dim) !important;
-    border-color: var(--gb-aqua) !important;
+    background-color: var(--gb-green-dim) !important;
+    border-color: var(--gb-green) !important;
   }
 
   /* Menus, dropdowns, dialogs, modals, and tooltips */
