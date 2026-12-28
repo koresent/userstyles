@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ✦ [Grafana] Gruvbox Dark
 @namespace    github.com/koresent/userstyles
-@version      1.1.0
+@version      1.2.0
 @description  Gruvbox Dark theme with Inter and Maple Mono NF typography for Grafana
 @author       Koresent
 @license      GPL-3.0
@@ -794,7 +794,7 @@
     color: var(--gb-fg) !important;
   }
 
-  /* Explore query editor, outline panel, and empty state */
+  /* Explore query editor, inner rows, outline sidebar, and empty state */
   [class*="-queryContainer"],
   [data-testid="explore-no-data"],
   [class*="-no-data-card"] {
@@ -802,6 +802,40 @@
     border: 1px solid var(--gb-bg2) !important;
     border-radius: var(--gb-radius-md) !important;
     color: var(--gb-fg) !important;
+  }
+
+  [data-testid^="Query editor row"] > div > div,
+  [data-testid^="Query editor row"] > div > div > div,
+  [data-testid^="Query editor row"] > div > div > div > div {
+    background-color: var(--gb-bg0-s) !important;
+    border-color: var(--gb-bg2) !important;
+    border-radius: var(--gb-radius-sm) !important;
+  }
+
+  [class*="-content-outline-item-button"] {
+    background-color: var(--gb-bg1) !important;
+    color: var(--gb-fg0) !important;
+    border-radius: var(--gb-radius-sm) !important;
+  }
+
+  div:has(> [class*="-content-outline-item-button"]),
+  div:has(> [class*="-content"] > div > [class*="-content-outline-item-button"]) {
+    background-color: var(--gb-bg0-s) !important;
+    border-color: var(--gb-bg2) !important;
+  }
+
+  /* Alerting overview CTA card and "How it works" / "Get started" cards */
+  div:has(> div > div > div > [data-testid*="welcome-cta-link"]),
+  [class*="-page-content"] div:has(> div > h3):not(:has(svg[data-testid="icon-cloud"])) {
+    background-color: var(--gb-bg) !important;
+    border: 1px solid var(--gb-bg2) !important;
+    border-radius: var(--gb-radius-md) !important;
+  }
+
+  /* Alerting "How it works" light-mode onboarding diagram */
+  [class*="-page-content"] div:has(> div > h3) img {
+    filter: invert(0.86) hue-rotate(180deg);
+    border-radius: var(--gb-radius-sm) !important;
   }
 
   /* Navigation cards on /admin, /connections, /drilldown, and /alerting */
