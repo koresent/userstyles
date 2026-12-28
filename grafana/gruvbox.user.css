@@ -1,0 +1,350 @@
+/* ==UserStyle==
+@name         ✦ [Grafana] Gruvbox Dark
+@namespace    github.com/koresent/userstyles
+@version      1.0.0
+@description  Gruvbox Dark theme with Inter and Maple Mono NF typography for Grafana
+@author       Koresent
+@license      GPL-3.0
+@homepageURL  https://github.com/koresent/userstyles
+@supportURL   https://github.com/koresent/userstyles/issues
+@updateURL    https://raw.githubusercontent.com/koresent/userstyles/refs/heads/main/grafana/gruvbox.user.css
+==/UserStyle== */
+
+@-moz-document domain("vis.umbra.team") {
+  :root {
+    --gb-bg-h: #1d2021;
+    --gb-bg: #282828;
+    --gb-bg0-s: #32302f;
+    --gb-bg1: #3c3836;
+    --gb-bg2: #504945;
+    --gb-bg3: #665c54;
+    --gb-bg4: #7c6f64;
+    --gb-gray: #928374;
+    --gb-fg4: #a89984;
+    --gb-fg3: #bdae93;
+    --gb-fg2: #d5c4a1;
+    --gb-fg: #ebdbb2;
+    --gb-fg0: #fbf1c7;
+    --gb-red: #fb4934;
+    --gb-red-dim: #cc241d;
+    --gb-green: #b8bb26;
+    --gb-green-dim: #98971a;
+    --gb-yellow: #fabd2f;
+    --gb-yellow-dim: #d79921;
+    --gb-blue: #83a598;
+    --gb-blue-dim: #458588;
+    --gb-purple: #d3869b;
+    --gb-purple-dim: #b16286;
+    --gb-aqua: #8ec07c;
+    --gb-aqua-dim: #689d6a;
+    --gb-orange: #fe8019;
+    --gb-orange-dim: #d65d0e;
+
+    --gb-font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --gb-font-mono: "Maple Mono NF", ui-monospace, SFMono-Regular, monospace;
+    --gb-radius-xs: 6px;
+    --gb-radius-sm: 8px;
+    --gb-radius-md: 10px;
+    --gb-radius-lg: 12px;
+    --gb-ease: 150ms cubic-bezier(0.2, 0, 0, 1);
+
+    color-scheme: dark;
+  }
+
+  /* Global canvas and base typography */
+  html,
+  body,
+  body.app-grafana,
+  [class*="-page-wrapper"],
+  [class*="-page-panes"],
+  [class*="-page-container"],
+  [class*="-page-content"],
+  [class*="-page-dashboard"],
+  [class*="-dashboard-controls-chrome"] {
+    background-color: var(--gb-bg-h) !important;
+    color: var(--gb-fg) !important;
+    font-family: var(--gb-font-sans) !important;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  label,
+  nav,
+  header,
+  table,
+  [role="dialog"],
+  [role="menu"],
+  [role="listbox"],
+  [role="tooltip"] {
+    font-family: var(--gb-font-sans) !important;
+  }
+
+  /* Monospace surfaces: code, LogQL/PromQL editors, log lines, JSON viewers */
+  code,
+  kbd,
+  pre,
+  samp,
+  .monaco-editor,
+  .monaco-editor .view-lines,
+  .monaco-editor .margin,
+  .logs-panel,
+  [class*="-logs-row"],
+  [data-testid*="log-row" i],
+  [data-testid*="query-editor" i] textarea,
+  [data-testid*="code-editor" i] {
+    font-family: var(--gb-font-mono) !important;
+  }
+
+  /* Keep numeric readouts aligned */
+  [class*="-panel-content"],
+  [role="table"],
+  table td,
+  [data-testid*="TimePicker" i],
+  [data-testid*="RefreshPicker" i] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: var(--gb-bg2) !important;
+    color: var(--gb-fg0) !important;
+  }
+
+  * {
+    scrollbar-color: var(--gb-bg2) var(--gb-bg-h);
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--gb-bg-h);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--gb-bg2);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gb-bg3);
+  }
+
+  /* Top navigation bar and sidebar mega-menu */
+  header,
+  [data-testid="data-testid Nav toolbar"] {
+    background-color: var(--gb-bg) !important;
+    border-color: var(--gb-bg2) !important;
+    color: var(--gb-fg) !important;
+  }
+
+  [data-testid="data-testid navigation mega-menu"] {
+    background-color: var(--gb-bg0-s) !important;
+    border-right: 1px solid var(--gb-bg2) !important;
+    color: var(--gb-fg) !important;
+  }
+
+  #sidebar-container {
+    background-color: var(--gb-bg0-s) !important;
+    border-left: 1px solid var(--gb-bg2) !important;
+    color: var(--gb-fg) !important;
+  }
+
+  [data-testid^="data-testid Dashboard template variables submenu"] label,
+  [data-testid^="data-testid Dashboard template variables submenu"] [data-testid="data-testid Switch container"] {
+    background-color: var(--gb-bg0-s) !important;
+    border-color: var(--gb-bg2) !important;
+    color: var(--gb-fg) !important;
+  }
+
+  [data-testid="data-testid Nav menu item"] {
+    color: var(--gb-fg2) !important;
+    border-radius: var(--gb-radius-sm) !important;
+    transition: background-color var(--gb-ease), color var(--gb-ease) !important;
+  }
+
+  [data-testid="data-testid Nav menu item"]:hover {
+    background-color: var(--gb-bg1) !important;
+    color: var(--gb-fg0) !important;
+  }
+
+  [data-testid="data-testid Nav menu item"][aria-current="page"] {
+    background-color: var(--gb-bg1) !important;
+    color: var(--gb-yellow) !important;
+  }
+
+  /* Links */
+  a {
+    color: var(--gb-aqua);
+  }
+
+  a:hover {
+    color: var(--gb-yellow);
+  }
+
+  [data-testid*="breadcrumb" i] {
+    color: var(--gb-fg2) !important;
+  }
+
+  /* Dashboard panels and section rows */
+  [class*="-panel-container"] {
+    background-color: var(--gb-bg) !important;
+    border: 1px solid var(--gb-bg2) !important;
+    border-radius: var(--gb-radius-md) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22) !important;
+    transition: border-color var(--gb-ease) !important;
+  }
+
+  [class*="-panel-container"]:hover {
+    border-color: var(--gb-bg3) !important;
+  }
+
+  [class*="-panel-header"] {
+    border-radius: var(--gb-radius-md) var(--gb-radius-md) 0 0 !important;
+  }
+
+  [class*="-panel-title"] {
+    color: var(--gb-fg0) !important;
+    font-weight: 500 !important;
+  }
+
+  [class*="-dashboard-row-header"],
+  [data-testid^="data-testid dashboard-row-title-"] {
+    color: var(--gb-fg2) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  [class*="-dashboard-row-wrapper"] {
+    border-radius: var(--gb-radius-sm) !important;
+  }
+
+  /* Buttons, toolbars, and dashboard links */
+  [class*="-toolbar-button"],
+  [data-testid="data-testid Dashboard link dropdown"],
+  [data-testid="data-testid Dashboard link container"] > a,
+  [data-testid="data-testid Dashboard link container"] > button {
+    background-color: var(--gb-bg0-s) !important;
+    border-color: var(--gb-bg2) !important;
+    color: var(--gb-fg) !important;
+    border-radius: var(--gb-radius-sm) !important;
+    transition: background-color var(--gb-ease), border-color var(--gb-ease) !important;
+  }
+
+  [class*="-toolbar-button"]:hover,
+  [data-testid="data-testid Dashboard link dropdown"]:hover,
+  [data-testid="data-testid Dashboard link container"] > a:hover,
+  [data-testid="data-testid Dashboard link container"] > button:hover {
+    background-color: var(--gb-bg1) !important;
+    border-color: var(--gb-bg3) !important;
+    color: var(--gb-fg0) !important;
+  }
+
+  button[class*="-button"]:not([class*="-toolbar-button"]):not([class*="panel-menu"]),
+  a[class*="-button"] {
+    border-radius: var(--gb-radius-sm) !important;
+  }
+
+  /* Inputs, selects, and switches */
+  input[class*="-input-input"],
+  button[class*="-input-input"],
+  textarea[class*="-input-input"],
+  [class*="-input-inputWrapper"] > input,
+  select {
+    background-color: var(--gb-bg0-s) !important;
+    border-color: var(--gb-bg2) !important;
+    color: var(--gb-fg) !important;
+    border-radius: var(--gb-radius-sm) !important;
+  }
+
+  input[class*="-input-input"]:focus,
+  textarea[class*="-input-input"]:focus,
+  select:focus {
+    border-color: var(--gb-blue) !important;
+    box-shadow: 0 0 0 2px rgba(131, 165, 152, 0.25) !important;
+    outline: none !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--gb-gray) !important;
+  }
+
+  [data-testid="data-testid Switch container"] input:checked + label {
+    background-color: var(--gb-aqua-dim) !important;
+    border-color: var(--gb-aqua) !important;
+  }
+
+  /* Menus, dropdowns, dialogs, modals, and tooltips */
+  [role="menu"],
+  [role="listbox"],
+  [role="dialog"],
+  [class*="-modal"],
+  [class*="-drawer"],
+  [class*="-popover"],
+  .u-tooltip,
+  [data-testid*="popover" i],
+  [data-testid*="dropdown" i][role="menu"] {
+    background-color: var(--gb-bg0-s) !important;
+    border-color: var(--gb-bg2) !important;
+    color: var(--gb-fg) !important;
+    border-radius: var(--gb-radius-md) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  [role="menuitem"]:hover,
+  [role="option"]:hover,
+  [role="option"][aria-selected="true"] {
+    background-color: var(--gb-bg1) !important;
+    color: var(--gb-fg0) !important;
+  }
+
+  /* Tables and lists */
+  [role="table"],
+  table {
+    color: var(--gb-fg) !important;
+  }
+
+  [role="columnheader"],
+  table thead th {
+    background-color: var(--gb-bg0-s) !important;
+    border-color: var(--gb-bg2) !important;
+    color: var(--gb-fg2) !important;
+    font-weight: 600 !important;
+  }
+
+  [role="row"],
+  table tbody tr {
+    border-color: var(--gb-bg1) !important;
+  }
+
+  [role="row"]:hover,
+  table tbody tr:hover {
+    background-color: rgba(60, 56, 54, 0.55) !important;
+  }
+
+  /* Dashboard browser cards and tags */
+  [class*="-card"] {
+    background-color: var(--gb-bg) !important;
+    border-color: var(--gb-bg2) !important;
+    border-radius: var(--gb-radius-md) !important;
+  }
+
+  [class*="-card"]:hover {
+    background-color: var(--gb-bg0-s) !important;
+    border-color: var(--gb-bg3) !important;
+  }
+
+  /* Alerts, toasts, and notices */
+  [role="alert"],
+  [data-testid*="alert-bar" i],
+  [data-testid*="toast" i] {
+    border-radius: var(--gb-radius-sm) !important;
+    border-color: var(--gb-bg2) !important;
+  }
+}
