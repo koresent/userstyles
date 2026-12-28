@@ -168,8 +168,18 @@
     transition: color var(--gb-ease) !important;
   }
 
+  [data-testid="data-testid Nav menu item"] svg {
+    fill: var(--gb-fg3) !important;
+    color: var(--gb-fg3) !important;
+  }
+
   [data-testid="data-testid Nav menu item"]:hover {
     background-color: transparent !important;
+    color: var(--gb-fg0) !important;
+  }
+
+  [data-testid="data-testid Nav menu item"]:hover svg {
+    fill: var(--gb-fg0) !important;
     color: var(--gb-fg0) !important;
   }
 
@@ -178,26 +188,106 @@
     color: var(--gb-green) !important;
   }
 
-  /* Single clean pill on the outer row instead of double nested highlight */
-  li[data-nav-id] > div {
+  [data-testid="data-testid Nav menu item"][aria-current="page"] svg {
+    fill: var(--gb-green) !important;
+    color: var(--gb-green) !important;
+  }
+
+  /* Single clean pill on Grafana's inner active row wrapper (3 levels under li[data-nav-id]) */
+  li[data-nav-id] > div,
+  li[data-nav-id] > div > div {
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  li[data-nav-id] > div > div > div {
     border-radius: var(--gb-radius-sm) !important;
     transition: background-color var(--gb-ease) !important;
   }
 
-  li[data-nav-id] > div:hover {
+  li[data-nav-id] > div > div > div:has(> [data-testid="data-testid Nav menu item"]:hover) {
     background-color: var(--gb-bg1) !important;
   }
 
-  li[data-nav-id] > div:has([aria-current="page"]) {
+  li[data-nav-id] > div > div > div:has(> [aria-current="page"]) {
     background-color: var(--gb-bg1) !important;
-    box-shadow: inset 3px 0 0 var(--gb-green) !important;
   }
 
-  li[data-nav-id] > div::before,
-  li[data-nav-id] > div > div::before,
-  [data-testid="data-testid Nav menu item"]::before {
+  /* Override Grafana's orange vertical gradient indicator bar on the active item */
+  li[data-nav-id] > div > div > div:has(> [aria-current="page"])::before {
     background: var(--gb-green) !important;
     background-image: none !important;
+  }
+
+  /* Sidebar icons, expand chevrons, pin buttons, and dividers */
+  [data-testid="data-testid navigation mega-menu"] button svg,
+  [data-testid="data-testid navigation mega-menu"] [class*="-Icon"] {
+    fill: var(--gb-fg4);
+    color: var(--gb-fg4);
+  }
+
+  [data-testid="data-testid navigation mega-menu"] button:hover svg {
+    fill: var(--gb-fg0) !important;
+    color: var(--gb-fg0) !important;
+  }
+
+  [data-testid="data-testid navigation mega-menu"] hr {
+    border-color: var(--gb-bg2) !important;
+    background-color: var(--gb-bg2) !important;
+  }
+
+  /* Top toolbar, dashboard controls, and right sidebar icons */
+  [data-testid="data-testid Nav toolbar"] svg,
+  [data-testid="data-testid dashboard controls"] svg,
+  #sidebar-container svg,
+  [class*="-panel-header"] svg {
+    fill: var(--gb-fg3) !important;
+    color: var(--gb-fg3) !important;
+  }
+
+  [data-testid="data-testid Nav toolbar"] button:hover svg,
+  [data-testid="data-testid dashboard controls"] button:hover svg,
+  #sidebar-container button:hover svg,
+  [class*="-panel-header"] button:hover svg {
+    fill: var(--gb-fg0) !important;
+    color: var(--gb-fg0) !important;
+  }
+
+  /* Skip-to-content accessibility link */
+  #floating-boundary > a {
+    background-color: var(--gb-green) !important;
+    color: var(--gb-bg-h) !important;
+  }
+
+  /* Remap Grafana's default inline status colors to Gruvbox accents */
+  [style*="rgb(115, 191, 105)"],
+  [style*="#73bf69"] {
+    color: var(--gb-green) !important;
+  }
+
+  [style*="background-color: rgb(115, 191, 105)"],
+  [style*="background: rgb(115, 191, 105)"] {
+    background-color: var(--gb-green) !important;
+  }
+
+  [style*="rgb(87, 148, 242)"],
+  [style*="#5794f2"] {
+    color: var(--gb-blue) !important;
+  }
+
+  [style*="rgb(242, 73, 92)"],
+  [style*="#f2495c"] {
+    color: var(--gb-red) !important;
+  }
+
+  [style*="rgb(250, 222, 42)"],
+  [style*="#fade2a"] {
+    color: var(--gb-yellow) !important;
+  }
+
+  [style*="rgb(254, 172, 52)"],
+  [style*="#feac34"] {
+    color: var(--gb-orange) !important;
   }
 
   /* Links */
