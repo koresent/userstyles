@@ -259,6 +259,122 @@
     color: var(--gb-bg-h) !important;
   }
 
+  /* Primary action buttons (e.g. "New") */
+  button[data-testid="data-testid CreateNewButton New button"],
+  button[data-testid*="New button" i],
+  button[style*="rgb(254, 172, 52)"],
+  a[style*="rgb(254, 172, 52)"] {
+    background-color: var(--gb-green) !important;
+    border-color: var(--gb-green) !important;
+    color: var(--gb-bg-h) !important;
+    font-weight: 600 !important;
+  }
+
+  button[data-testid="data-testid CreateNewButton New button"]:hover,
+  button[data-testid*="New button" i]:hover {
+    background-color: var(--gb-green-dim) !important;
+    border-color: var(--gb-green) !important;
+    color: var(--gb-fg0) !important;
+  }
+
+  button[data-testid="data-testid CreateNewButton New button"] svg,
+  button[data-testid*="New button" i] svg {
+    fill: var(--gb-bg-h) !important;
+    color: var(--gb-bg-h) !important;
+  }
+
+  /* Secondary buttons */
+  a[class*="-button"]:not([style*="rgb(254, 172, 52)"]),
+  button[class*="-button"]:not([class*="-toolbar-button"]):not([class*="panel-menu"]):not([data-testid*="CreateNewButton"]) {
+    background-color: var(--gb-bg0-s) !important;
+    border-color: var(--gb-bg2) !important;
+    color: var(--gb-fg) !important;
+    border-radius: var(--gb-radius-sm) !important;
+  }
+
+  a[class*="-button"]:not([style*="rgb(254, 172, 52)"]):hover,
+  button[class*="-button"]:not([class*="-toolbar-button"]):not([class*="panel-menu"]):not([data-testid*="CreateNewButton"]):hover {
+    background-color: var(--gb-bg1) !important;
+    border-color: var(--gb-bg3) !important;
+    color: var(--gb-fg0) !important;
+  }
+
+  /* Checkboxes (Starred, Created by me, browse table rows) */
+  input[type="checkbox"] + span {
+    background-color: var(--gb-bg0-s) !important;
+    border-color: var(--gb-bg2) !important;
+    border-radius: 4px !important;
+  }
+
+  input[type="checkbox"]:hover + span {
+    border-color: var(--gb-green) !important;
+  }
+
+  input[type="checkbox"]:checked + span {
+    background-color: var(--gb-green) !important;
+    border-color: var(--gb-green) !important;
+  }
+
+  input[type="checkbox"]:checked + span::after {
+    border-color: var(--gb-bg-h) !important;
+  }
+
+  /* Radio button groups (Folder / List view toggle) */
+  input[type="radio"] + label {
+    color: var(--gb-fg3) !important;
+    border-color: var(--gb-bg2) !important;
+  }
+
+  input[type="radio"]:checked + label {
+    background-color: var(--gb-bg1) !important;
+    color: var(--gb-green) !important;
+  }
+
+  input[type="radio"] + label svg {
+    fill: var(--gb-fg4) !important;
+    color: var(--gb-fg4) !important;
+  }
+
+  input[type="radio"]:checked + label svg {
+    fill: var(--gb-green) !important;
+    color: var(--gb-green) !important;
+  }
+
+  /* Combobox / Sort select wrappers */
+  [class*="-input-wrapper"],
+  [class*="input-inputWrapper"] {
+    background-color: var(--gb-bg0-s) !important;
+    border-color: var(--gb-bg2) !important;
+    border-radius: var(--gb-radius-sm) !important;
+  }
+
+  /* Dashboard browser tag pills (replace black/neon default colors with Gruvbox) */
+  [data-testid^="data-testid browse dashboards row"] ul > li > button {
+    background-color: var(--gb-bg1) !important;
+    border: 1px solid var(--gb-bg2) !important;
+    color: var(--gb-fg2) !important;
+    border-radius: var(--gb-radius-xs) !important;
+    transition: background-color var(--gb-ease), border-color var(--gb-ease), color var(--gb-ease) !important;
+  }
+
+  [data-testid^="data-testid browse dashboards row"] ul > li > button:hover {
+    background-color: var(--gb-bg2) !important;
+    border-color: var(--gb-green) !important;
+    color: var(--gb-fg0) !important;
+  }
+
+  /* Info icons and browse row icons */
+  svg[data-testid="icon-info-circle"],
+  [data-testid^="data-testid browse dashboards row"] svg {
+    fill: var(--gb-fg4) !important;
+    color: var(--gb-fg4) !important;
+  }
+
+  svg[data-testid="icon-info-circle"]:hover {
+    fill: var(--gb-green) !important;
+    color: var(--gb-green) !important;
+  }
+
   /* Remap Grafana's default inline status colors to Gruvbox accents */
   [style*="rgb(115, 191, 105)"],
   [style*="#73bf69"] {
